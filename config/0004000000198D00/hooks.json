@@ -1,0 +1,55 @@
+{
+    "hooks": [
+        {
+            "name": "StructureUnits",
+            "calls": [
+                {"address": "0x002429C4", "original": "0xEB0B9092", "comment": "ApplyTownStructureUnits: the structures of the town"},
+                {"address": "0x00242B6C", "original": "0xEB0B9028", "comment": "ApplyTownStructureUnits: the structures of the events"},
+                {"address": "0x00242BF8", "original": "0xEB0B9005", "comment": "ApplyTownStructureUnits: the fence of the railway"}
+            ]
+        },
+        {
+            "name": "DayChange",
+            "calls": [
+                {"address": "0x005CBA54", "original": "0xFAED24AF", "comment": "SvApplyBeforeGrowup: a town is loaded"},
+                {"address": "0x00610A38", "original": "0xFAEC10B6", "comment": "ScStage::UpdateInitialize: a stage begins"}
+            ]
+        },
+        {
+            "name": "TownDayChange",
+            "calls": [
+                {"address": "0x005CBE60", "original": "0xFAED2BA9", "comment": "SvApplyLoadedOrTitleDemoTown: the saved town (not the one of the title demo)"},
+                {"address": "0x005CBEA8", "original": "0xFAED2B97", "comment": "SvApplyKind9: the same as kind 2"},
+                {"address": "0x005CC06C", "original": "0xFAED2B26", "comment": "SvApplyNewResident"},
+                {"address": "0x005CC180", "original": "0xFAED2AE1", "comment": "SvApplyLoadedTown"},
+                {"address": "0x005CC41C", "original": "0xFAED2A3A", "comment": "SvApplyKind2: the town counts as loaded"},
+                {"address": "0x005CC910", "original": "0xFAED28FD", "comment": "SvApplyGameStart: the player starts"}
+            ]
+        },
+        {
+            "name": "FindPlaceableUnit",
+            "calls": [
+                {"address": "0x00596010", "original": "0xEB000673", "comment": "fgobj::RequestPlant: a plant from the pockets"},
+                {"address": "0x005960D8", "original": "0xEB000641", "comment": "fgobj::RequestThrow: an item from the pockets"},
+                {"address": "0x00597734", "original": "0xEB0000AA", "comment": "fgobj::RequestDisplayPattern: a design"},
+                {"address": "0x00598E00", "original": "0xEBFFFAF7", "comment": "fgobj::RequestThrowSwap: an item for the one that is picked up with full pockets"},
+                {"address": "0x005990AC", "original": "0xEBFFFA4C", "comment": "fgobj::CanPutItemAroundPlayer: whether there is a place for a catch"}
+            ]
+        },
+        {
+            "name": "JoinSessionByOwner",
+            "calls": [
+                {"address": "0x00516328", "original": "0xEBFFF1B1", "comment": "System::JoinSessionByOwner"}
+            ]
+        }
+    ],
+    "changes": [
+        {"address": "0x0050E278", "original": "0x00086201", "value": "0x00086202", "comment": "the id of the game server of Pretendo (the update reports itself as 0x00086201)"},
+        {"address": "0x00513508", "original": "0x00086201", "value": "0x00086202", "comment": "the same"},
+        {"address": "0x00514094", "original": "0x00086201", "value": "0x00086202", "comment": "the same"},
+        {"address": "0x008750C4", "original": "0x00086201", "value": "0x00086202", "comment": "the same"},
+        {"address": "0x00513420", "original": "0x00000BBA", "value": "0x00000021", "comment": "CreateSession: the game mode of a session for the island, as the search of the server wants it"},
+        {"address": "0x00513C38", "original": "0xE3A01002", "value": "0xE3A01001", "comment": "ModifySessionAttribute: the attribute that the search looks at (index 1, not 2)"},
+        {"address": "0x00513C3C", "original": "0xE3A02001", "value": "0xE3A02000", "comment": "ModifySessionAttribute: ... gets the value the search wants (0, not 1)"}
+    ]
+}

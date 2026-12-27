@@ -1,0 +1,40 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "default",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/default"
+        },
+        {
+            "name": "diagnose",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/diagnose",
+            "cacheVariables": {
+                "LEAF_DIAGNOSE": "ON"
+            }
+        },
+        {
+            "name": "release",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/release",
+            "cacheVariables": {
+                "LEAF_SIGNING_KEY": "$env{USERPROFILE}/leaf-menu-key/leaf-menu-private.pem"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "default",
+            "configurePreset": "default"
+        },
+        {
+            "name": "diagnose",
+            "configurePreset": "diagnose"
+        },
+        {
+            "name": "release",
+            "configurePreset": "release"
+        }
+    ]
+}

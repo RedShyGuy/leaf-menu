@@ -1,0 +1,18 @@
+#pragma once
+
+#include "nn/fnd/fnd_DateTime.h"
+#include "types.h"
+
+// a time in the save
+struct __attribute__((packed)) SvTime
+{
+    s64 nanoSeconds;
+};
+ASSERT_SIZE(SvTime, 0x8);
+
+namespace time {
+bool SvTimeIsValid(const SvTime* time);
+nn::fnd::DateTimeParameters SvTimeToParameters(const SvTime* time);
+// the whole days from b to a
+s32 Func2FD4D8(const nn::fnd::DateTimeParameters* a, const nn::fnd::DateTimeParameters* b, bool isFirstDayRight);
+} // namespace time

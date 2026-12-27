@@ -1,0 +1,120 @@
+# Addresses in code.bin of KOR 1.5. A line is: address, name in the object files, # name in C++.
+0010B9AD! _Z10Func10B9ACP6SvRoomjji # Func10B9AC(SvRoom*, unsigned int, unsigned int, int)
+0010BA09! _Z10Func10BA08P13SvPlayerHouseji # Func10BA08(SvPlayerHouse*, unsigned int, int)
+00116D0D _Z10Func116D0Cv # Func116D0C()
+00150294 _Z10Func1502A8Pv # Func1502A8(void*)
+0024DEE8 _Z10Func24E000P13SvPlayerHousej # Func24E000(SvPlayerHouse*, unsigned int)
+00526938 _Z10Func5282E0PK8Vector2ih9FieldNameb # Func5282E0(Vector2i const*, unsigned char, FieldName, bool)
+006F84FC _Z12GetFieldNameN5stage4NameE # GetFieldName(stage::Name)
+002FAF54 _Z13GetGardenDatav # GetGardenData()
+002FB360 _Z13GetGardenPlusv # GetGardenPlus()
+005C24AC _Z14PlayerGetActorN7netgame8PlayerNoEb # PlayerGetActor(netgame::PlayerNo, bool)
+003124F8 _Z15AddPermitPointsP8SvPlayerib # AddPermitPoints(SvPlayer*, int, bool)
+006045F0 _Z15GetBgNameStringj # GetBgNameString(unsigned int)
+00114D19! _Z15UpdateDayChangeb # UpdateDayChange(bool)
+00168E08 _Z16ReplaceFieldItemiihN5stage4NameERK8SvFgName # ReplaceFieldItem(int, int, unsigned char, stage::Name, SvFgName const&)
+005BF9B8 _Z17PlayerGetPositionRlS_N7netgame8PlayerNoEb # PlayerGetPosition(long&, long&, netgame::PlayerNo, bool)
+002FF978 _Z17SvGetPlayerSaveNoN7netgame8PlayerNoE # SvGetPlayerSaveNo(netgame::PlayerNo)
+005CD0AC _Z18GetAttribute89155C14FieldAttribute # GetAttribute89155C(FieldAttribute)
+005CD3EC _Z18HasAttributeFlag0114FieldAttribute # HasAttributeFlag01(FieldAttribute)
+002FB884 _Z18SvGetCurrentPlayerv # SvGetCurrentPlayer()
+0064E508 _Z19GetPlayerActionInfoh # GetPlayerActionInfo(unsigned char)
+002FEE5C _Z20GetAttribute95EA3DAtii9FieldName # GetAttribute95EA3DAt(int, int, FieldName)
+00300160 _Z20HasAttributeFlag02Atii9FieldName # HasAttributeFlag02At(int, int, FieldName)
+005CD248 _Z20HasAttributeFlag04Atii9FieldName # HasAttributeFlag04At(int, int, FieldName)
+005C1D5C _Z20PlayerIsOwnSaveValidv # PlayerIsOwnSaveValid()
+006F7DD0 _Z21GetWaterSurfaceHeightv # GetWaterSurfaceHeight()
+0015583C _Z26CFLi_IsValidStoreDataInnerPK12CFLStoreData # CFLi_IsValidStoreDataInner(CFLStoreData const*)
+006A9C38 _Z9GetDesignt # GetDesign(unsigned short)
+0018EBE4 _ZN10BgModelMgr9GetLoaderEjj # BgModelMgr::GetLoader(unsigned int, unsigned int)
+00949880 _ZN10CameraGame11s_pInstanceE # CameraGame::s_pInstance
+005CCAA0 _ZN10SvStrcData9UnlockPwpE13SvPwpUnlockId # SvStrcData::UnlockPwp(SvPwpUnlockId)
+00955734 _ZN10TourResult11s_pInstanceE # TourResult::s_pInstance
+0032BF3C _ZN13SvPlayerHouse16SetExterior2RoofEPK8SvFgName # SvPlayerHouse::SetExterior2Roof(SvFgName const*)
+006A1DA4 _ZN13TextureImage88SetPixelEjjh # TextureImage8::SetPixel(unsigned int, unsigned int, unsigned char)
+0024F064 _ZN13UlcdFramework11GetInstanceEv # UlcdFramework::GetInstance()
+003F83F8 _ZN2nn3pia4inet19NexMatchmakeSession22GetJoinedSessionsAsyncEPNS0_6common11CallContextEj # nn::pia::inet::NexMatchmakeSession::GetJoinedSessionsAsync(nn::pia::common::CallContext*, unsigned int)
+003F9D7C _ZN2nn3pia4inet19NexMatchmakeSession28IsGetJoinedSessionsCompletedEjPjS3_ # nn::pia::inet::NexMatchmakeSession::IsGetJoinedSessionsCompleted(unsigned int, unsigned int*, unsigned int*)
+004254E4 _ZN2nn3pia6common11CallContextC1Ev # nn::pia::common::CallContext::CallContext()
+0096DA7C _ZN2nn3pia7session7Session11s_pInstanceE # nn::pia::session::Session::s_pInstance
+0044B37C _ZN2nn3pia7session7Session7CleanupEv # nn::pia::session::Session::Cleanup()
+009774A8 _ZN2nw3gfx3res20g_pAddVramDmaCommandE # nw::gfx::res::g_pAddVramDmaCommand
+001E636C _ZN3env21GetCurrentSeasonValueEi # env::GetCurrentSeasonValue(int)
+00510E38 _ZN3net3nex4Impl14StartupSessionERN2nn3pia7session7Session14StartupSettingE # net::nex::Impl::StartupSession(nn::pia::session::Session::StartupSetting&)
+00512EA4 _ZN3net3nex4Impl15JoinSessionByIdEj # net::nex::Impl::JoinSessionById(unsigned int)
+005109FC _ZN3net3nex4Impl15ReportPiaResultEhRKN2nn6ResultEjj # net::nex::Impl::ReportPiaResult(unsigned char, nn::Result const&, unsigned int, unsigned int)
+0094C674 _ZN3net3nex6System11s_pInstanceE # net::nex::System::s_pInstance
+004DC6D8 _ZN3net3nex8DispatchEv # net::nex::Dispatch()
+002FCFB8 _ZN4item15GetParamFgEntryERK8SvFgName # item::GetParamFgEntry(SvFgName const&)
+0056CF94 _ZN4item7GetNameEPN6script7WordPtrERK8SvFgNamePv # item::GetName(script::WordPtr*, SvFgName const&, void*)
+002FFA18 _ZN4item8GetIndexERK8SvFgName # item::GetIndex(SvFgName const&)
+002FD5D8 _ZN4time10Func2FD4D8EPKN2nn3fnd18DateTimeParametersES4_b # time::Func2FD4D8(nn::fnd::DateTimeParameters const*, nn::fnd::DateTimeParameters const*, bool)
+002FB370 _ZN4time13SvTimeIsValidEPK6SvTime # time::SvTimeIsValid(SvTime const*)
+002FB3E4 _ZN4time18SvTimeToParametersEPK6SvTime # time::SvTimeToParameters(SvTime const*)
+00316EDC _ZN5Field5GetBgEii # Field::GetBg(int, int)
+00613230 _ZN5fgobj10Func614B90EiiPKN2nn4math4VEC3E # fgobj::Func614B90(int, int, nn::math::VEC3 const*)
+00599BA4 _ZN5fgobj10PlaceOtherERK8SvFgNamePKN2nn4math4VEC3ES7_ifbbsb # fgobj::PlaceOther(SvFgName const&, nn::math::VEC3 const*, nn::math::VEC3 const*, int, float, bool, bool, short, bool)
+0059D750 _ZN5fgobj11RefreshUnitEiib # fgobj::RefreshUnit(int, int, bool)
+0059E288 _ZN5fgobj12RequestPlaceENS_9PlaceTypeERK8SvFgNameS3_S3_iihhhbh # fgobj::RequestPlace(fgobj::PlaceType, SvFgName const&, SvFgName const&, SvFgName const&, int, int, unsigned char, unsigned char, unsigned char, bool, unsigned char)
+00595D58 _ZN5fgobj12RequestThrowEPK8SvFgName # fgobj::RequestThrow(SvFgName const*)
+0059A958 _ZN5fgobj12SetUnk94FE5CEv # fgobj::SetUnk94FE5C()
+009AD264 _ZN5fgobj14s_PlaceActionsE # fgobj::s_PlaceActions
+0059FFEC _ZN5fgobj15FindPlaceActionEiiN5stage4NameE # fgobj::FindPlaceAction(int, int, stage::Name)
+00165448 _ZN5fgobj15IsPlaceableUnitEiiN5stage4NameENS_22FindUnitForPlayerCheckEb # fgobj::IsPlaceableUnit(int, int, stage::Name, fgobj::FindUnitForPlayerCheck, bool)
+00599AA0 _ZN5fgobj17GetObjectPositionEPN2nn4math4VEC3ERK8SvFgNameiib # fgobj::GetObjectPosition(nn::math::VEC3*, SvFgName const&, int, int, bool)
+0059F7C8 _ZN5fgobj17GetUnitLockHandleEhhN5stage4NameE # fgobj::GetUnitLockHandle(unsigned char, unsigned char, stage::Name)
+00596958 _ZN5fgobj20GetPlaceRequestStateEi # fgobj::GetPlaceRequestState(int)
+005976B8 _ZN5fgobj29FindPlaceableUnitAroundPlayerERiS0_RhNS_22FindUnitForPlayerCheckEb # fgobj::FindPlaceableUnitAroundPlayer(int&, int&, unsigned char&, fgobj::FindUnitForPlayerCheck, bool)
+00947E70 _ZN5fgobj7s_pProcE # fgobj::s_pProc
+002F7488 _ZN5stage10GetCurrentEv # stage::GetCurrent()
+005B4D08 _ZN5stage13TransitionMgr23TransitionToPlayerHouseEhhhhh # stage::TransitionMgr::TransitionToPlayerHouse(unsigned char, unsigned char, unsigned char, unsigned char, unsigned char)
+00308198 _ZN5stage16GetTransitionMgrEv # stage::GetTransitionMgr()
+002F74A0 _ZN5stage6IsKindEjNS_4NameE # stage::IsKind(unsigned int, stage::Name)
+002FE9BC _ZN5stage8GetFieldE9FieldName # stage::GetField(FieldName)
+006C4AB0 _ZN6FdInfo12GetAttributeERKN2nn4math4VEC3E9FieldName # FdInfo::GetAttribute(nn::math::VEC3 const&, FieldName)
+0031574C! _ZN6FdInfo12GetAttributeEii9FieldName # FdInfo::GetAttribute(int, int, FieldName)
+006C75B8 _ZN6FdInfo13IsPart95E93E2ERKN2nn4math4VEC3E9FieldName # FdInfo::IsPart95E93E2(nn::math::VEC3 const&, FieldName)
+006A4F84 _ZN6FdInfo15GetCurrentFieldEv # FdInfo::GetCurrentField()
+006C4F20 _ZN6FdInfo16GetSurfaceHeightERKN2nn4math4VEC3E9FieldName # FdInfo::GetSurfaceHeight(nn::math::VEC3 const&, FieldName)
+006C7788 _ZN6FdInfo19IsPart95E93ENonZeroERKN2nn4math4VEC3E9FieldName # FdInfo::IsPart95E93ENonZero(nn::math::VEC3 const&, FieldName)
+006A5F0C _ZN6FdInfo27ToCenterWorldWithUnitHeightEPN2nn4math4VEC3Eii # FdInfo::ToCenterWorldWithUnitHeight(nn::math::VEC3*, int, int)
+002FCA64 _ZN6FdInfo28IsAttribute02_03_04_A2_A5_F8Eii9FieldName # FdInfo::IsAttribute02_03_04_A2_A5_F8(int, int, FieldName)
+006C4C88 _ZN6FdInfo9GetHeightERKN2nn4math4VEC3E9FieldName # FdInfo::GetHeight(nn::math::VEC3 const&, FieldName)
+0068DDDC _ZN6camera12SetSettingAtEPKN2nn4math4VEC3Ehah # camera::SetSettingAt(nn::math::VEC3 const*, unsigned char, signed char, unsigned char)
+0068E3E8 _ZN6camera17SetTargetPositionEPKN2nn4math4VEC3E # camera::SetTargetPosition(nn::math::VEC3 const*)
+0068E28C _ZN6camera8EndStateEv # camera::EndState()
+00956EC4 _ZN6script3Mgr11s_pInstanceE # script::Mgr::s_pInstance
+0094C644 _ZN7netgame10NetGameMgr11s_pInstanceE # netgame::NetGameMgr::s_pInstance
+008743F4 _ZN7netgame11PacketQueue12s_StateSizesE # netgame::PacketQueue::s_StateSizes
+008748A4 _ZN7netgame11PacketQueue14s_StateOffsetsE # netgame::PacketQueue::s_StateOffsets
+00623B28 _ZN7netgame13EnqueuePacketEhNS_8PlayerNoEPKvj # netgame::EnqueuePacket(unsigned char, netgame::PlayerNo, void const*, unsigned int)
+00305F3C _ZN7netgame13GetMyPlayerNoEv # netgame::GetMyPlayerNo()
+00300AF4 _ZN7netgame13IsMultiPlayerEv # netgame::IsMultiPlayer()
+00305F24 _ZN7netgame14GetNetgameTypeEv # netgame::GetNetgameType()
+002FC8F8 _ZN7netgame16IsMultiplePlayerEv # netgame::IsMultiplePlayer()
+0094836C _ZN8BsGrowUp11s_pInstanceE # BsGrowUp::s_pInstance
+00948364 _ZN8BsGrowUp12s_LastMinuteE # BsGrowUp::s_LastMinute
+00949154 _ZN8BsNpcMgr11s_pInstanceE # BsNpcMgr::s_pInstance
+006BAD7C _ZN8SvFgName10MakeOfKindEhj # SvFgName::MakeOfKind(unsigned char, unsigned int)
+006B8DA0 _ZN8SvFgName15IsSaplingFgKindEh # SvFgName::IsSaplingFgKind(unsigned char)
+002FCE64 _ZN8SvFgName17IsGrownTreeFgKindEh # SvFgName::IsGrownTreeFgKind(unsigned char)
+006B8E50 _ZN8SvFgName9GrowFruitEjj # SvFgName::GrowFruit(unsigned int, unsigned int)
+006BBDE4 _ZN8SvPlayer10UpdateDebtEj # SvPlayer::UpdateDebt(unsigned int)
+001B8AC8 _ZN8SvSaveIo8IsSavingEv # SvSaveIo::IsSaving()
+0070ABA0 _ZNK10SvMyDesign13GetPixelValueEj # SvMyDesign::GetPixelValue(unsigned int) const
+002FBDB0 _ZNK12SvPersonalId7IsValidEv # SvPersonalId::IsValid() const
+00317E4C _ZNK13TextureImage88GetPixelEjj # TextureImage8::GetPixel(unsigned int, unsigned int) const
+00735AC4 _ZNK2nw2ut14ResDicPatricia7GetDataEPKc # nw::ut::ResDicPatricia::GetData(char const*) const
+002FECF0 _ZNK5Field5GetFgEiih # Field::GetFg(int, int, unsigned char) const
+0075E730 _ZNK7netgame9AvatarMgr11GetPlayerNoERKN2nn3pia9StationIdE # netgame::AvatarMgr::GetPlayerNo(nn::pia::StationId const&) const
+00765370 _ZNK8BsNpcMgr11IsActorUnitEii # BsNpcMgr::IsActorUnit(int, int) const
+00534E34 _ZNK8SvFgName11GetIconNameEv # SvFgName::GetIconName() const
+006B8A5C _ZNK8SvFgName13GetPickedItemEv # SvFgName::GetPickedItem() const
+002FCB4C _ZNK8SvFgName7GetKindEv # SvFgName::GetKind() const
+002FCCBC _ZNK8SvFgName9GetFgKindEv # SvFgName::GetFgKind() const
+002FE8EC _ZNK8SvFgName9IsEggRockEv # SvFgName::IsEggRock() const
+00955354 g_SvIsSaving # g_SvIsSaving
+0094980C g_pOutdoorViewMgr # g_pOutdoorViewMgr
+007AF978 nngxAdd3DCommand # nngxAdd3DCommand
+009553E8 g_SystemTaskState # g_SystemTaskState
+0094BCB8 _ZN8HeapInit11s_pWorkHeapE # HeapInit::s_pWorkHeap
