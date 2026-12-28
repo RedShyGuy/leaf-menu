@@ -197,6 +197,9 @@ ASSERT_SIZE(LampPacket, 0x2);
 // Also an item that is placed directly
 struct TramplePacket
 {
+    // what the game does when it gets the packet
+    void Process();
+
     SvFgNameData item;
     u8 stage;
     u8 x;

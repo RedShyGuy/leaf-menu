@@ -118,3 +118,6 @@
 007AFDA8 nngxAdd3DCommand # nngxAdd3DCommand
 009553E8 g_SystemTaskState # g_SystemTaskState
 0094BCB8 _ZN8HeapInit11s_pWorkHeapE # HeapInit::s_pWorkHeap
+00565030 _Z10GetRandomFf # GetRandomF(float)
+00593818 _ZN7netgame13TramplePacket7ProcessEv # netgame::TramplePacket::Process()
+002FCE5C _ZN8SvFgName14IsFlowerFgKindEh # SvFgName::IsFlowerFgKind(unsigned char)

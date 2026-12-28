@@ -41,6 +41,53 @@
             "calls": [
                 {"address": "0x00515CBC", "original": "0xEBFFF1B1", "comment": "System::JoinSessionByOwner"}
             ]
+        },
+        {
+            "name": "FlowerTrampleRandom",
+            "calls": [
+                {"address": "0x005965C4", "original": "0xEBFF39E1", "comment": "fgobj::Trample: whether the flower under the player breaks"}
+            ]
+        },
+        {
+            "name": "FlowerTramplePacket",
+            "calls": [
+                {"address": "0x001851A4", "original": "0xEB1038D0", "comment": "netgame::OnTrample: a flower broke for another player"}
+            ]
+        },
+        {
+            "name": "ShopDate",
+            "calls": [
+                {"address": "0x003092E4", "original": "0xEBFFC831", "comment": "Re-Tail: whether it is open"},
+                {"address": "0x00309390", "original": "0xEBFFC806", "comment": "Re-Tail: the opening hours"},
+                {"address": "0x0070F990", "original": "0xEBEFAE86", "comment": "Kicks: what the door says"},
+                {"address": "0x0070FA00", "original": "0xEBEFAE6A", "comment": "Kicks: what the door says"},
+                {"address": "0x0070FB1C", "original": "0xEBEFAE23", "comment": "Kicks: whether it is open"},
+                {"address": "0x0070FC04", "original": "0xEBEFADE9", "comment": "Nooklings: the opening hours of every level"},
+                {"address": "0x0070FE90", "original": "0xEBEFAD46", "comment": "Garden Shop: the opening hours"},
+                {"address": "0x00711FA0", "original": "0xEBEFA502", "comment": "Able Sisters: the opening hours"},
+                {"address": "0x00712044", "original": "0xEBEFA4D9", "comment": "Able Sisters: what the door says"},
+                {"address": "0x007120B4", "original": "0xEBEFA4BD", "comment": "Able Sisters: what the door says"},
+                {"address": "0x007121A0", "original": "0xEBEFA482", "comment": "Able Sisters: whether it is open"},
+                {"address": "0x00715B14", "original": "0xEBEF9625", "comment": "Club LOL: the opening hours"},
+                {"address": "0x00716180", "original": "0xEBEF948A", "comment": "Katrina: what the door says"},
+                {"address": "0x007161F8", "original": "0xEBEF946C", "comment": "Katrina: what the door says"},
+                {"address": "0x00716380", "original": "0xEBEF940A", "comment": "Katrina: whether it is open"},
+                {"address": "0x00716418", "original": "0xEBEF93E4", "comment": "Redd: the opening hours"},
+                {"address": "0x0071656C", "original": "0xEBEF938F", "comment": "Redd: what the door says"},
+                {"address": "0x00716728", "original": "0xEBEF9320", "comment": "Redd: whether it is open"},
+                {"address": "0x0071B750", "original": "0xEBEF7F16", "comment": "Shampoodle: whether it is open"},
+                {"address": "0x0071B7DC", "original": "0xEBEF7EF3", "comment": "Shampoodle: what the door says"},
+                {"address": "0x0071B84C", "original": "0xEBEF7ED7", "comment": "Shampoodle: what the door says"},
+                {"address": "0x0071D78C", "original": "0xEBEF7707", "comment": "Nook's Homes: what the door says"},
+                {"address": "0x0071D7FC", "original": "0xEBEF76EB", "comment": "Nook's Homes: what the door says"},
+                {"address": "0x0071D934", "original": "0xEBEF769D", "comment": "Nook's Homes: whether it is open"}
+            ]
+        },
+        {
+            "name": "ShopMusicHour",
+            "calls": [
+                {"address": "0x00586480", "original": "0xEB0008B9", "comment": "StageOpusShopBase::Update: the music for closing time"}
+            ]
         }
     ],
     "changes": [

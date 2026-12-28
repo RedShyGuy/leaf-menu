@@ -14,10 +14,12 @@
 #include "player/dWalkOver.h"
 #include "protection/dProtection.h"
 #include "town/dDayChange.h"
+#include "town/dFlowers.h"
 #include "town/dFruit.h"
 #include "town/dGrass.h"
 #include "town/dGrassEditor.h"
 #include "town/dShells.h"
+#include "town/dShops.h"
 
 Settings g_Settings;
 
@@ -40,6 +42,10 @@ constexpr leaf::Entry TOWN_ENTRIES[] = {
     leaf::Switch("KeepGrass", &g_Settings.isGrassKept).Help("KeepGrass_Help"),
     leaf::Switch("KeepItems", &g_Settings.areItemsKept).Help("KeepItems_Help").EachFrame(shells::Update),
     leaf::Switch("KeepPlants", &g_Settings.arePlantsKept).Help("KeepPlants_Help"),
+    leaf::Switch("KeepTreeSize", &g_Settings.isTreeSizeKept).Help("KeepTreeSize_Help"),
+    leaf::Switch("KeepBushSize", &g_Settings.isBushSizeKept).Help("KeepBushSize_Help"),
+    leaf::Switch("KeepFlowers", &g_Settings.areFlowersKept).Help("KeepFlowers_Help"),
+    leaf::Switch("OpenShops", &g_Settings.areShopsOpen).Help("OpenShops_Help"),
     leaf::Choice("LocalFruit", FRUITS, fruit::Get, fruit::Set).Help("LocalFruit_Help"),
     leaf::Choice("GrassShape", SHAPES, grass::Get, grass::Set).Help("GrassShape_Help"),
 };
@@ -95,6 +101,8 @@ void Start()
     friendsession::Initialize();
     daychange::Initialize();
     itemground::Initialize();
+    flowers::Initialize();
+    shops::Initialize();
 }
 
 void Update()
@@ -102,6 +110,7 @@ void Update()
     grass::Update();
     grasseditor::UpdatePicture();
     itemplace::Update();
+    flowers::Update();
     itembuilder::Update();
     protection::Update();
 }

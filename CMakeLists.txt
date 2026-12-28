@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 # the framework: from the folder beside this one (or -DLEAF_FRAMEWORK=<path>), or else its release from GitHub
-set(LEAF_FRAMEWORK_VERSION 1.0.0)
+set(LEAF_FRAMEWORK_VERSION 1.1.0)
 set(LEAF_FRAMEWORK "${CMAKE_CURRENT_SOURCE_DIR}/../leaf-menu-framework" CACHE PATH "Repository of leaf-menu-framework")
 if(NOT EXISTS "${LEAF_FRAMEWORK}/framework/cmake/LeafMenu.cmake")
     include(FetchContent)
@@ -13,7 +13,7 @@ if(NOT EXISTS "${LEAF_FRAMEWORK}/framework/cmake/LeafMenu.cmake")
 endif()
 message(STATUS "leaf-menu-framework: ${LEAF_FRAMEWORK}")
 set(CMAKE_TOOLCHAIN_FILE "${LEAF_FRAMEWORK}/framework/cmake/toolchains/devkitarm.cmake")
-project(leaf-menu VERSION 1.0.0 LANGUAGES CXX ASM)
+project(leaf-menu VERSION 1.1.0 LANGUAGES CXX ASM)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_subdirectory("${LEAF_FRAMEWORK}/framework" framework)

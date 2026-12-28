@@ -122,6 +122,37 @@ void KeepPlant(const SvFgNameData& old, SvFgNameData* now, const Unit& unit, Fie
     }
 }
 
+// the plant is a later stage of the other one
+bool IsGrownFrom(u16 id, u16 first)
+{
+    SvFgName plant(first);
+    for (s32 i = 0; i < STAGE_MAX; i++) {
+        const item::ParamFgEntry* entry = item::GetParamFgEntry(plant);
+        if (entry == NULL || entry->next <= 0 || entry->next >= item::ParamFgEntry::NEXT_NONE) {
+            return false;
+        }
+        plant.id = entry->next;
+        if (plant.id == id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// a young tree or bush that has grown gets its old size back (a bamboo shoot still comes out of the ground)
+void KeepSize(const SvFgNameData& old, SvFgNameData* now)
+{
+    const bool isShoot = old.id == item::ID_BAMBOO_SHOOT && (old.flags & FLAG_BURIED) != 0;
+    const u16 first = isShoot ? static_cast<u16>(item::ID_BAMBOO_GROWING_1) : old.id;
+    const u8 kind = SvFgName(first).GetFgKind();
+    const bool isBush = kind == SvFgName::FG_KIND_BUSH_SAPLING || kind == SvFgName::FG_KIND_BUSH;
+    if (!(isBush ? g_Settings.isBushSizeKept : g_Settings.isTreeSizeKept) || !IsGrownFrom(now->id, first)) {
+        return;
+    }
+    const u16 flags = isShoot ? 0 : old.flags;
+    *now = {first, static_cast<u16>((flags & ~FLAGS_COMMON) | (now->flags & FLAGS_COMMON))};
+}
+
 // --- the items
 
 // the game takes rocks away that lie on wrong ground
@@ -155,6 +186,7 @@ void Restore(const Items<NUM>& items, SvFgNameData* names, s32 columnNum, FieldN
         if (g_Settings.arePlantsKept && days > 0) {
             KeepPlant(old, &names[i], unit, field, days);
         }
+        KeepSize(old, &names[i]);
         if (g_Settings.areItemsKept) {
             KeepRock(old, &names[i]);
         }
@@ -188,7 +220,8 @@ template <typename Update>
 void KeepTown(const Update& update)
 {
     SvGardenPlus* garden = GetGardenPlus();
-    const bool isNeeded = g_Settings.isGrassKept || g_Settings.areItemsKept || g_Settings.arePlantsKept;
+    const bool isNeeded = g_Settings.isGrassKept || g_Settings.areItemsKept || g_Settings.arePlantsKept ||
+                          g_Settings.isTreeSizeKept || g_Settings.isBushSizeKept;
     // (a new town has no day before: the game makes its grass and its trees)
     if (!isNeeded || !IsOwnTown() || !time::SvTimeIsValid(&garden->data.townData.dayInfo.savedTime)) {
         update();

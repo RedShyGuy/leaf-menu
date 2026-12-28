@@ -83,6 +83,8 @@ public:
     enum FgKind : u8
     {
         FG_KIND_ROCK = 10,
+        FG_KIND_WILTED_FLOWER = 19,
+        FG_KIND_BUSH_SAPLING = 22,
         FG_KIND_BUSH = 23,
     };
     u8 GetFgKind() const;
@@ -90,6 +92,8 @@ public:
     static bool IsSaplingFgKind(u8 fgKind);
     // a tree, cedar, palm or bamboo from the second stage on
     static bool IsGrownTreeFgKind(u8 fgKind);
+    // (the wilted ones have a kind of their own)
+    static bool IsFlowerFgKind(u8 fgKind);
     // a rock of Bunny Day
     bool IsEggRock() const;
     // the fruit of a tree grows (other items stay as they are). manure: 0 to 2 pieces beside it

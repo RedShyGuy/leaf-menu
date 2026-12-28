@@ -203,6 +203,46 @@
         "ja": "き、しんようじゅ、ヤシ、\nていぼく、たけが どこでも\nかれずに そだちます。\nつぎの ひから です。",
         "ko": "나무, 침엽수, 야자나무,\n관목, 대나무가 어디서나\n시들지 않고 자랍니다.\n다음 날부터 적용됩니다."
     },
+    "KeepTreeSize": {"en": "Keep Tree Size", "es": "Árboles sin crecer", "fr": "Garder taille des arbres", "it": "Alberi senza crescita", "de": "Baumgröße behalten", "ja": "きの おおきさを たもつ", "ko": "나무 크기 유지"},
+    "KeepTreeSize_Help": {
+        "en": "Young trees, cedars, palms\nand bamboo stay as small as\nthey are. Full-grown trees\nstill bear fruit.",
+        "es": "Los árboles, cedros, palmeras\ny bambúes jóvenes se quedan\npequeños. Los ya crecidos\nsiguen dando fruta.",
+        "fr": "Les jeunes arbres, cèdres,\npalmiers et bambous restent\npetits. Les arbres adultes\ndonnent toujours des fruits.",
+        "it": "Alberi, cedri, palme e bambù\ngiovani restano piccoli come\nsono. Quelli già cresciuti\ndanno ancora frutti.",
+        "de": "Junge Bäume, Zedern, Palmen\nund Bambus bleiben so klein,\nwie sie sind. Große Bäume\ntragen weiter Früchte.",
+        "ja": "そだちかけの き、しんようじゅ、\nヤシ、たけが いまの おおきさの\nままです。おおきな きには\nくだものが また なります。",
+        "ko": "자라는 중인 나무, 침엽수,\n야자나무, 대나무가 지금\n크기로 남습니다. 다 자란\n나무에는 열매가 열립니다."
+    },
+    "KeepBushSize": {"en": "Keep Bush Size", "es": "Arbustos sin crecer", "fr": "Garder taille des buissons", "it": "Cespugli senza crescita", "de": "Buschgröße behalten", "ja": "ていぼくの おおきさを たもつ", "ko": "관목 크기 유지"},
+    "KeepBushSize_Help": {
+        "en": "Young bushes stay as small as\nthey are. They only bloom\nwhen they are full-grown.",
+        "es": "Los arbustos jóvenes se quedan\npequeños. Solo florecen\ncuando han crecido del todo.",
+        "fr": "Les jeunes buissons restent\npetits. Ils ne fleurissent\nqu'une fois adultes.",
+        "it": "I cespugli giovani restano\npiccoli come sono. Fioriscono\nsolo quando sono cresciuti.",
+        "de": "Junge Büsche bleiben so klein,\nwie sie sind. Sie blühen erst,\nwenn sie ausgewachsen sind.",
+        "ja": "そだちかけの ていぼくが いまの\nおおきさの ままです。はなは\nおおきく なってから さきます。",
+        "ko": "자라는 중인 관목이 지금\n크기로 남습니다. 꽃은 다\n자란 뒤에만 핍니다."
+    },
+    "KeepFlowers": {"en": "Protect Flowers", "es": "Proteger flores", "fr": "Protéger les fleurs", "it": "Proteggi fiori", "de": "Blumen schützen", "ja": "はなを まもる", "ko": "꽃 보호"},
+    "KeepFlowers_Help": {
+        "en": "Flowers do not break when you\nrun over them. In your town\nthey are also safe from\nvisitors.",
+        "es": "Las flores no se rompen si\ncorres sobre ellas. En tu\npueblo tampoco las rompen\nlos visitantes.",
+        "fr": "Les fleurs ne s'abîment pas\nquand tu cours dessus. Dans\nta ville, les visiteurs ne les\nabîment pas non plus.",
+        "it": "I fiori non si rovinano se ci\ncorri sopra. Nella tua città\nnon li rovinano nemmeno\ni visitatori.",
+        "de": "Blumen gehen nicht kaputt,\nwenn du darüberrennst. In\ndeiner Stadt sind sie auch vor\nBesuchern sicher.",
+        "ja": "はしっても はなが ちりません。\nじぶんの むらでは おきゃくさんが\nはしっても だいじょうぶです。",
+        "ko": "꽃 위를 달려도 꽃이 망가지지\n않습니다. 내 마을에서는\n방문객이 달려도 안전합니다."
+    },
+    "OpenShops": {"en": "Shops Always Open", "es": "Tiendas siempre abiertas", "fr": "Magasins toujours ouverts", "it": "Negozi sempre aperti", "de": "Läden immer offen", "ja": "おみせが いつも あいている", "ko": "가게 항상 영업"},
+    "OpenShops_Help": {
+        "en": "The shops are open day and\nnight. A shop stays closed\nwhile it is being rebuilt.\nNot for your visitors.",
+        "es": "Las tiendas abren día y noche.\nUna tienda en obras sigue\ncerrada. No vale para tus\nvisitantes.",
+        "fr": "Les magasins sont ouverts jour\net nuit. Un magasin en travaux\nreste fermé. Ne vaut pas pour\ntes visiteurs.",
+        "it": "I negozi sono aperti giorno e\nnotte. Un negozio in lavori\nresta chiuso. Non vale per\ni tuoi visitatori.",
+        "de": "Die Läden haben Tag und Nacht\noffen. Bei einem Umbau bleibt\nein Laden zu. Gilt nicht für\ndeine Besucher.",
+        "ja": "おみせが ひるも よるも\nあいています。かいそうちゅうの\nおみせは しまった ままです。\nおきゃくさんには ききません。",
+        "ko": "가게가 밤낮으로 열려 있습니다.\n공사 중인 가게는 닫혀 있습니다.\n방문객에게는 적용되지\n않습니다."
+    },
     "Grass_Full": {"en": "Full Grass", "es": "Césped tupido", "fr": "Herbe fournie", "it": "Erba folta", "de": "Dichtes Gras", "ja": "くさが いっぱい", "ko": "무성한 잔디"},
     "Grass_LittleWorn": {"en": "A Little Worn", "es": "Poco gastado", "fr": "Peu usée", "it": "Poco consumata", "de": "Wenig abgenutzt", "ja": "すこし へった", "ko": "조금 닳음"},
     "Grass_Worn": {"en": "Worn", "es": "Gastado", "fr": "Usée", "it": "Consumata", "de": "Abgenutzt", "ja": "へった", "ko": "닳음"},

@@ -11,6 +11,13 @@ struct __attribute__((packed)) SvTime
 ASSERT_SIZE(SvTime, 0x8);
 
 namespace time {
+extern nn::fnd::DateTimeParameters s_CurrentDate;
+
+// the date of the game
+inline const nn::fnd::DateTimeParameters* GetCurrentDate()
+{
+    return &s_CurrentDate;
+}
 bool SvTimeIsValid(const SvTime* time);
 nn::fnd::DateTimeParameters SvTimeToParameters(const SvTime* time);
 // the whole days from b to a

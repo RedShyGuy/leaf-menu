@@ -59,6 +59,10 @@ Every entry has a help text on the upper screen.
 | **Preserve Grass** | The grass neither wears off nor grows back. |
 | **Preserve Items** | Items in front of doors or in the river stay there. |
 | **Plants Grow Anywhere** | Trees, bushes and bamboo grow in any place instead of wilting. |
+| **Keep Tree Size** | Young trees, cedars, palms and bamboo stay as small as they are. |
+| **Keep Bush Size** | Young bushes stay as small as they are. |
+| **Protect Flowers** | Flowers do not break when you run over them, in your town also not under visitors. |
+| **Shops Always Open** | The shops are open day and night (not for your visitors). |
 | **Local Fruit** | Choose which fruit counts as local. |
 | **Grass Shape** | Triangles, circles or squares |
 

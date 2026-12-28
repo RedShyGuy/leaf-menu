@@ -17,6 +17,10 @@ struct Settings
     u8 areItemsKept;
     u8 arePlantsKept;
     u8 isPlacedAnywhere;
+    u8 isTreeSizeKept;
+    u8 isBushSizeKept;
+    u8 areFlowersKept;
+    u8 areShopsOpen;
 };
 
 extern Settings g_Settings;
