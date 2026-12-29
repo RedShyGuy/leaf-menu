@@ -11,6 +11,7 @@
 #include "leaf/dUpdate.h"
 #include "online/dFriendSession.h"
 #include "player/dPermit.h"
+#include "player/dPockets.h"
 #include "player/dWalkOver.h"
 #include "protection/dProtection.h"
 #include "town/dDayChange.h"
@@ -20,6 +21,7 @@
 #include "town/dGrassEditor.h"
 #include "town/dShells.h"
 #include "town/dShops.h"
+#include "villagers/dMoving.h"
 
 Settings g_Settings;
 
@@ -32,6 +34,7 @@ constexpr leaf::Entry PLAYER_ENTRIES[] = {
         .Help("WalkOver_Help")
         .EachFrame(walkover::Update)
         .OnChange(walkover::Change),
+    leaf::Switch("StackItems", &g_Settings.areItemsStacked).Help("StackItems_Help"),
     leaf::Button("Permit", permit::Get).Verb("Permit_Get").Help("Permit_Help"),
 };
 
@@ -50,6 +53,11 @@ constexpr leaf::Entry TOWN_ENTRIES[] = {
     leaf::Choice("GrassShape", SHAPES, grass::Get, grass::Set).Help("GrassShape_Help"),
 };
 
+constexpr leaf::Entry VILLAGER_ENTRIES[] = {
+    leaf::Switch("NoMovingOut", &g_Settings.isMovingOutStopped).Help("NoMovingOut_Help"),
+    leaf::Switch("NoMovingIn", &g_Settings.isMovingInStopped).Help("NoMovingIn_Help"),
+};
+
 constexpr leaf::Entry GAME_ENTRIES[] = {
     leaf::Switch("FastGame", &g_Settings.isGameFast)
         .Help("FastGame_Help")
@@ -62,6 +70,7 @@ constexpr leaf::Entry GAME_ENTRIES[] = {
 constexpr leaf::Entry MAIN_ENTRIES[] = {
     leaf::Folder("Player", PLAYER_ENTRIES).Help("Player_Help"),
     leaf::Folder("Town", TOWN_ENTRIES).Help("Town_Help"),
+    leaf::Folder("Villagers", VILLAGER_ENTRIES).Help("Villagers_Help"),
     leaf::Folder("Game", GAME_ENTRIES).Help("Game_Help"),
 };
 
@@ -103,6 +112,8 @@ void Start()
     itemground::Initialize();
     flowers::Initialize();
     shops::Initialize();
+    pockets::Initialize();
+    moving::Initialize();
 }
 
 void Update()

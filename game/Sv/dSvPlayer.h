@@ -4,6 +4,7 @@
 #include "netgame/netgame_Api.h"
 #include "Sv/dSvFgName.h"
 #include "Sv/dSvMyDesign.h"
+#include "Sv/dSvPlayerInventory.h"
 
 #pragma pack(push, 1)
 // a player and their town
@@ -113,7 +114,11 @@ struct SvPlayer
     /* 0x569C */ u8 badgeLevels[BADGE_NUM]; // 0: none
     /* 0x56B4 */ u8 unk_0x56B4[0x4C];
     /* 0x5700 */ SvPlayerFlags playerFlags;
-    /* 0x571B */ u8 unk_0x571B[0x385C];
+    /* 0x571B */ u8 unk_0x571B[0x14B5];
+    /* 0x6BD0 */ SvPlayerInventory inventory;
+    /* 0x6C20 */ u8 unk_0x6C20[0x2E8];
+    /* 0x6F08 */ SvEncValue pocketMoney; // the wallet
+    /* 0x6F10 */ u8 unk_0x6F10[0x2067];
     /* 0x8F77 */ SvPlayerDayFlags dayFlags;
     /* 0x8F84 */ u8 unk_0x8F84[0x14F6];
     /* 0xA47A */ SvFgName townFruit; // the fruit of the own town
@@ -126,6 +131,8 @@ static_assert(offsetof(SvPlayer, playerMii) == 0x5498);
 static_assert(offsetof(SvPlayer, mannequins) == 0x5544);
 static_assert(offsetof(SvPlayer, badgeLevels) == 0x569C);
 static_assert(offsetof(SvPlayer, playerFlags) == 0x5700);
+static_assert(offsetof(SvPlayer, inventory) == 0x6BD0);
+static_assert(offsetof(SvPlayer, pocketMoney) == 0x6F08);
 static_assert(offsetof(SvPlayer, dayFlags) == 0x8F77);
 static_assert(offsetof(SvPlayer, townFruit) == 0xA47A);
 

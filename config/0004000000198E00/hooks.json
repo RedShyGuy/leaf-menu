@@ -88,6 +88,39 @@
             "calls": [
                 {"address": "0x0058738C", "original": "0xEB0008B9", "comment": "StageOpusShopBase::Update: the music for closing time"}
             ]
+        },
+        {
+            "name": "PutIntoPockets",
+            "calls": [
+                {"address": "0x0064F358", "original": "0xEBF1C12D", "comment": "AcPlayer::PutIntoOwnPockets: picked up from the ground"},
+                {"address": "0x0064F060", "original": "0xEAF1C1EB", "comment": "PutIntoPockets: dug up, or shown to the player first"}
+            ]
+        },
+        {
+            "name": "RequestPickUp",
+            "calls": [
+                {"address": "0x00599268", "original": "0xEB0017C9", "comment": "fgobj: the player digs"},
+                {"address": "0x0059950C", "original": "0xEB001720", "comment": "fgobj::RequestPickUpIndoor"},
+                {"address": "0x00599770", "original": "0xEB001687", "comment": "fgobj::RequestPickUpOutdoor"}
+            ]
+        },
+        {
+            "name": "VillagersLeave",
+            "calls": [
+                {"address": "0x005B7484", "original": "0xFAED6900", "comment": "SvVillagers::Func5B7F24: who has packed leaves"}
+            ]
+        },
+        {
+            "name": "VillagerArrives",
+            "calls": [
+                {"address": "0x005B7570", "original": "0xFAED5566", "comment": "SvVillagers::Func5B7F24: somebody can move in"}
+            ]
+        },
+        {
+            "name": "VillagerWish",
+            "calls": [
+                {"address": "0x005B7648", "original": "0xFAED635C", "comment": "SvVillagers::Func5B7F24: somebody gets the wish to move away"}
+            ]
         }
     ],
     "changes": [

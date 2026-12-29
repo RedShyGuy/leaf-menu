@@ -25,8 +25,12 @@ extern PlaceAction s_PlaceActions[PLACE_ACTION_NUM];
 // consoles.)
 enum PlaceType : u8
 {
+    PLACE_TYPE_PICK_UP = 0x01,
+    PLACE_TYPE_PICK_UP_FULL = 0x02, // the pockets are full: the player can swap it for something
     PLACE_TYPE_PLANT = 0x0C, // any object of the field: it pops up with a bounce and a sound
     PLACE_TYPE_DISPLAY = 0x0D, // a design, or any item that can be carried: it grows where it lies
+    PLACE_TYPE_DIG_ITEM = 0x14,
+    PLACE_TYPE_DIG_ITEM_FULL = 0x15,
 };
 enum TreeShakeType : u8
 {

@@ -121,3 +121,20 @@
 00565740 _Z10GetRandomFf # GetRandomF(float)
 00593F28 _ZN7netgame13TramplePacket7ProcessEv # netgame::TramplePacket::Process()
 002FCF44 _ZN8SvFgName14IsFlowerFgKindEh # SvFgName::IsFlowerFgKind(unsigned char)
+002BFDDC _Z10Func2BFDE0P17SvPlayerInventoryPK8SvFgNamejj # Func2BFDE0(SvPlayerInventory*, SvFgName const*, unsigned int, unsigned int)
+002BFF94 _Z10Func2BFF98P17SvPlayerInventoryjPK8SvFgNamejj # Func2BFF98(SvPlayerInventory*, unsigned int, SvFgName const*, unsigned int, unsigned int)
+002C0280 _Z10Func2C0284P17SvPlayerInventoryj # Func2C0284(SvPlayerInventory*, unsigned int)
+00723E48 _ZNK17SvPlayerInventory13FindEmptySlotEv # SvPlayerInventory::FindEmptySlot() const
+00303874 _ZNK10SvEncValue3GetEv # SvEncValue::Get() const
+0076B9AC _ZNK8SvFgName10Func76C9CCEv # SvFgName::Func76C9CC() const
+0076B270 _ZNK8SvFgName10Func76C290Ev # SvFgName::Func76C290() const
+006BAF98 _ZN8SvFgName15SetMtFruitCountEj # SvFgName::SetMtFruitCount(unsigned int)
+006BAD90 _ZN8SvFgName13SetPaperCountEj # SvFgName::SetPaperCount(unsigned int)
+0076A58C _Z10Func76B5AC8SvFgName # Func76B5AC(SvFgName)
+007693CC _Z10Func76A3EC8SvFgName # Func76A3EC(SvFgName)
+002FD030 _Z9GetCensusv # GetCensus()
+006B6EE0 _ZN8SvCensus14AddBellsEarnedEi # SvCensus::AddBellsEarned(int)
+001118A1 _ZN11SvVillagers23RemoveMovingOutVillagerEv # SvVillagers::RemoveMovingOutVillager()
+00110449 _ZN11SvVillagers10Func110448Ev # SvVillagers::Func110448()
+0010CB0D _Z10Func10CB0CP11SvVillagersib # Func10CB0C(SvVillagers*, int, bool)
+00114179 _Z17ClearKeptVillagerP5SvNpcjj # ClearKeptVillager(SvNpc*, unsigned int, unsigned int)

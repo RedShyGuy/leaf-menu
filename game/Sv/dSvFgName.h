@@ -6,13 +6,19 @@ namespace item {
 enum Kind
 {
     KIND_CLEAR_FTR = 1,
+    KIND_MONEY = 2,
+    KIND_PAPER = 41,
     KIND_MUSIC_WALL = 49,
     KIND_FRUIT = 51,
+    KIND_PERFECT_FRUIT = 52,
+    KIND_TURNIPS = 57,
     KIND_SOLD_OUT = 59,
     KIND_SHELL = 60,
     KIND_MY_DESIGN_OBJECT = 72,
     KIND_PICTURE_WALL = 86,
     KIND_FAKE_PICTURE_WALL = 87,
+    KIND_FRUIT_BASKET = 117,
+    KIND_PERFECT_FRUIT_BASKET = 118,
     KIND_CARDBOARD = 119,
     KIND_SOLD_OUT_RECYCLE = 124,
     KIND_DUMMY_LOCKER = 126,
@@ -99,10 +105,20 @@ public:
     // the fruit of a tree grows (other items stay as they are). manure: 0 to 2 pieces beside it
     void GrowFruit(u32 days, u32 manure);
 
+    // how many pieces a basket of fruit / a stack of paper has (0: it is none)
+    u32 Func76C9CC() const;
+    u32 Func76C290() const;
+    bool SetMtFruitCount(u32 count); // 2 to 9
+    bool SetPaperCount(u32 count);   // 1 to 4
+
     u16 id;    // 0x0
     u16 flags; // 0x2
 };
 ASSERT_SIZE(SvFgName, 0x4);
+
+// the basket of a fruit / the fruit of a basket (ID_EMPTY: there is none)
+u16 Func76B5AC(SvFgName item);
+u16 Func76A3EC(SvFgName item);
 
 namespace item {
 // the index of an item in its kind (-1: none)

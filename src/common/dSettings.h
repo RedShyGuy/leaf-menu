@@ -21,6 +21,9 @@ struct Settings
     u8 isBushSizeKept;
     u8 areFlowersKept;
     u8 areShopsOpen;
+    u8 isMovingOutStopped;
+    u8 isMovingInStopped;
+    u8 areItemsStacked;
 };
 
 extern Settings g_Settings;

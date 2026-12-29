@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "Sv/dSvNpc.h"
 #include "Sv/dSvPlayer.h"
 #include "Sv/dSvStrc.h"
 #include "Sv/dSvTown.h"
@@ -12,11 +13,12 @@ struct SvGardenData
 
     SvGardenData() = delete;
 
+    SvNpcData& GetNpcData() { return *reinterpret_cast<SvNpcData*>(npcData); }
     SvStrcData& GetStrcData() { return *reinterpret_cast<SvStrcData*>(strcData); }
 
     /* 0x0000 */ u8 header[0x20];
     /* 0x0020 */ SvPlayerData players;
-    /* 0x29220 */ u8 unk_0x29220[0x22BE0];
+    /* 0x29220 */ u8 npcData[0x22BE0]; // GetNpcData (its end is not named)
     /* 0x4BE00 */ u8 strcData[0x75A4]; // GetStrcData (its size is not known here)
     /* 0x533A4 */ SvTownData townData;
 };

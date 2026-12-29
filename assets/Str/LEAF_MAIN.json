@@ -20,6 +20,16 @@
         "ja": "やねや みずの うえを あるけて\nきや かぐも とおりぬけます。\nへやの かべだけは\nそのままです。",
         "ko": "지붕과 물 위를 걷고\n나무와 가구도 지나갑니다.\n방의 벽만은\n지나갈 수 없습니다."
     },
+    "StackItems": {"en": "Stack Items", "es": "Agrupar objetos", "fr": "Empiler les objets", "it": "Impila oggetti", "de": "Items stapeln", "ja": "もちものを まとめる", "ko": "아이템 겹치기"},
+    "StackItems_Help": {
+        "en": "Fruit, turnips and paper you\npick up go onto a stack in\nyour pockets. Bells go into\nyour wallet first.",
+        "es": "La fruta, los nabos y el papel\nque recoges se agrupan en los\nbolsillos. Las bayas van\nprimero a la cartera.",
+        "fr": "Fruits, navets et papier\nramassés s'empilent dans tes\npoches. Les clochettes vont\nd'abord au porte-monnaie.",
+        "it": "Frutta, rape e carta raccolte\nsi impilano nelle tasche. Le\nstelline vanno prima nel\nportafoglio.",
+        "de": "Früchte, Rüben und Papier\nkommen beim Aufheben auf einen\nStapel in der Tasche. Sternis\nkommen zuerst in den Geldbeutel.",
+        "ja": "ひろった くだもの、カブ、\nびんせんを ひとつに まとめます。\nベルは さきに おサイフに\nはいります。",
+        "ko": "주운 과일, 무, 편지지가\n주머니에서 하나로 겹쳐집니다.\n벨은 먼저 지갑에 들어갑니다."
+    },
     "Permit": {"en": "Development Permit", "es": "Solicitud de alcalde", "fr": "Permis de construire", "it": "Licenza opere pubbliche", "de": "Genehmigung", "ja": "むらづくりの とどけで", "ko": "마을 조성 신청"},
     "Permit_Get": {"en": "Get", "es": "Aprobar", "fr": "Obtenir", "it": "Ottieni", "de": "Holen", "ja": "すませる", "ko": "완료"},
     "Permit_Help": {
@@ -298,6 +308,36 @@
     "Shape_Triangles": {"en": "Triangles", "es": "Triángulos", "fr": "Triangles", "it": "Triangoli", "de": "Dreiecke", "ja": "さんかく", "ko": "세모"},
     "Shape_Circles": {"en": "Circles", "es": "Círculos", "fr": "Cercles", "it": "Cerchi", "de": "Kreise", "ja": "まる", "ko": "동그라미"},
     "Shape_Squares": {"en": "Squares", "es": "Cuadrados", "fr": "Carrés", "it": "Quadrati", "de": "Quadrate", "ja": "しかく", "ko": "네모"},
+    "Villagers": {"en": "Villagers", "es": "Vecinos", "fr": "Habitants", "it": "Abitanti", "de": "Bewohner", "ja": "じゅうみん", "ko": "주민"},
+    "Villagers_Help": {
+        "en": "Change who lives in your town.",
+        "es": "Cambia quién vive en tu\npueblo.",
+        "fr": "Modifie qui vit dans ta ville.",
+        "it": "Cambia chi vive nella tua\ncittà.",
+        "de": "Verändere, wer in deiner\nStadt wohnt.",
+        "ja": "むらの じゅうみんを かえます。",
+        "ko": "마을의 주민을 바꿉니다."
+    },
+    "NoMovingOut": {"en": "Nobody Moves Away", "es": "Nadie se muda", "fr": "Personne ne déménage", "it": "Nessuno se ne va", "de": "Niemand zieht aus", "ja": "だれも ひっこさない", "ko": "아무도 이사 가지 않기"},
+    "NoMovingOut_Help": {
+        "en": "No villager wants to move\naway, starting the next day.\nWho has packed already still\nleaves.",
+        "es": "Ningún vecino quiere mudarse,\na partir del día siguiente.\nQuien ya ha hecho las maletas\nse va.",
+        "fr": "Aucun habitant ne veut partir,\ndès le lendemain. Celui qui a\ndéjà fait ses cartons part\nquand même.",
+        "it": "Nessun abitante vuole andare\nvia, dal giorno dopo. Chi ha\ngià fatto i bagagli parte\nlo stesso.",
+        "de": "Ab dem nächsten Tag will kein\nBewohner mehr ausziehen. Wer\nschon gepackt hat, zieht\nnoch aus.",
+        "ja": "つぎの ひから、だれも\nひっこしたく なりません。\nもう にづくりした ひとは\nひっこします。",
+        "ko": "다음 날부터 이사 가고 싶어\n하는 주민이 없습니다. 이미\n짐을 싼 주민은 이사합니다."
+    },
+    "NoMovingIn": {"en": "Nobody Moves In", "es": "Nadie llega al pueblo", "fr": "Personne n'emménage", "it": "Nessuno si trasferisce qui", "de": "Niemand zieht ein", "ja": "だれも ひっこして こない", "ko": "아무도 이사 오지 않기"},
+    "NoMovingIn_Help": {
+        "en": "Only villagers you invite move\nin. A town with few villagers\ndoes not fill up. A plot that\nis there already stays.",
+        "es": "Solo vienen los vecinos que\ninvitas. Un pueblo con pocos\nvecinos no se llena. Una\nparcela ya marcada se queda.",
+        "fr": "Seuls ceux que tu invites\nemménagent. Une ville peu\npeuplée ne se remplit pas. Un\nterrain déjà réservé reste.",
+        "it": "Arriva solo chi inviti tu. Una\ncittà con pochi abitanti non\nsi riempie. Un terreno già\noccupato resta.",
+        "de": "Nur wen du einlädst, zieht\nein. Eine Stadt mit wenigen\nBewohnern füllt sich nicht.\nEin Grundstück bleibt.",
+        "ja": "さそった ひとだけが ひっこして\nきます。じゅうみんが すくない\nむらも ふえません。いまある\nよていちは のこります。",
+        "ko": "초대한 주민만 이사 옵니다.\n주민이 적은 마을도 늘지\n않습니다. 이미 있는 집터는\n그대로 남습니다."
+    },
     "Game": {"en": "Game", "es": "Juego", "fr": "Jeu", "it": "Gioco", "de": "Spiel", "ja": "ゲーム", "ko": "게임"},
     "Game_Help": {
         "en": "Speed up the game.",

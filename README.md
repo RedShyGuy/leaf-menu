@@ -47,6 +47,7 @@ Every entry has a help text on the upper screen.
 | | |
 |---|---|
 | **Walk Over Objects** | Walk over roofs and water and through trees and furniture. Rooms keep their walls. |
+| **Stack Items** | Fruit, turnips and paper you pick up go onto a stack in your pockets, even when they are full. Bells go into the wallet first. |
 | **Development Permit** | Get the permit at once. If you still live in a tent, you pick a roof and your house is built too. |
 
 ### Town
@@ -65,6 +66,13 @@ Every entry has a help text on the upper screen.
 | **Shops Always Open** | The shops are open day and night (not for your visitors). |
 | **Local Fruit** | Choose which fruit counts as local. |
 | **Grass Shape** | Triangles, circles or squares |
+
+### Villagers
+
+| | |
+|---|---|
+| **Nobody Moves Away** | No villager gets the wish to move away. Who has packed already still leaves. |
+| **Nobody Moves In** | Only villagers you invite move in. |
 
 ### Game
 

@@ -23,6 +23,7 @@ enum Kind : u32
     KIND_VILLAGE = 1 << 5,
     KIND_PLAYER_HOUSE = 1 << 7,
     KIND_DOWNTOWN = 1 << 9,
+    KIND_TOUR = 3 << 19, // (two kinds) the islands of the tours
 };
 
 Name GetCurrent();
