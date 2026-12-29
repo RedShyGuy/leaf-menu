@@ -30,6 +30,56 @@
         "ja": "ひろった くだもの、カブ、\nびんせんを ひとつに まとめます。\nベルは さきに おサイフに\nはいります。",
         "ko": "주운 과일, 무, 편지지가\n주머니에서 하나로 겹쳐집니다.\n벨은 먼저 지갑에 들어갑니다."
     },
+    "Money": {"en": "Money", "es": "Dinero", "fr": "Argent", "it": "Denaro", "de": "Geld", "ja": "おカネ", "ko": "돈"},
+    "Money_Help": {
+        "en": "Enter how many Bells, medals\nand coupons you have.",
+        "es": "Escribe cuántas bayas,\nmedallas y cupones tienes.",
+        "fr": "Choisis combien de clochettes,\nde médailles et de bons tu as.",
+        "it": "Scegli quante stelline,\nmedaglie e coupon hai.",
+        "de": "Gib ein, wie viele Sternis,\nMedaillen und Coupons du hast.",
+        "ja": "ベル、メダル、チケットの かずを\nきめます。",
+        "ko": "벨, 메달, 티켓의 수를\n정합니다."
+    },
+    "Wallet": {"en": "Wallet", "es": "Cartera", "fr": "Porte-monnaie", "it": "Portafoglio", "de": "Geldbeutel", "ja": "おサイフ", "ko": "지갑"},
+    "Wallet_Help": {
+        "en": "The Bells in your wallet, up\nto 99,999. Bags of Bells in\nyour pockets stay as they are.",
+        "es": "Las bayas de tu cartera, hasta\n99 999. Las bolsas de bayas de\ntus bolsillos no cambian.",
+        "fr": "Les clochettes de ton\nporte-monnaie, 99 999 au plus.\nLes sacs dans tes poches ne\nchangent pas.",
+        "it": "Le stelline nel portafoglio,\nfino a 99.999. I sacchi nelle\ntasche restano come sono.",
+        "de": "Die Sternis in deinem\nGeldbeutel, höchstens 99.999.\nBeutel in deinen Taschen\nbleiben, wie sie sind.",
+        "ja": "おサイフの ベルです。99,999まで。\nポケットの ベルぶくろは\nかわりません。",
+        "ko": "지갑에 있는 벨입니다.\n99,999까지. 주머니의 벨 주머니는\n그대로입니다."
+    },
+    "Savings": {"en": "Savings", "es": "Ahorros", "fr": "Épargne", "it": "Risparmi", "de": "Erspartes", "ja": "ちょきん", "ko": "저금"},
+    "Savings_Help": {
+        "en": "Your account at the post\noffice. For high savings you\nget letters with presents and\na badge. You keep those.",
+        "es": "Tu cuenta en correos. Si tienes\nmuchos ahorros, recibes cartas\ncon regalos y una insignia.\nTe los quedas para siempre.",
+        "fr": "Ton compte à la poste. Une\ngrosse épargne donne des\nlettres avec cadeaux et un\nbadge. Tu les gardes.",
+        "it": "Il tuo conto all'ufficio\npostale. Con molti risparmi\nricevi regali per lettera e\nun distintivo, che restano.",
+        "de": "Dein Konto bei der Post. Wer\nviel spart, bekommt Briefe mit\nGeschenken und ein Abzeichen.\nDie behältst du.",
+        "ja": "ゆうびんきょくの ちょきんです。\nたくさん ためると プレゼントの\nてがみと バッジが もらえます。\nそれは なくなりません。",
+        "ko": "우체국의 저금입니다. 많이\n모으면 선물이 든 편지와\n배지를 받습니다. 받은 것은\n사라지지 않습니다."
+    },
+    "Medals": {"en": "Medals", "es": "Medallas", "fr": "Médailles", "it": "Medaglie", "de": "Medaillen", "ja": "メダル", "ko": "메달"},
+    "Medals_Help": {
+        "en": "You use them to buy things on\nthe island.",
+        "es": "Sirven para comprar cosas en\nla isla.",
+        "fr": "Elles servent à acheter des\nobjets sur l'île.",
+        "it": "Servono per comprare oggetti\nsull'isola.",
+        "de": "Damit kaufst du auf der Insel\nein.",
+        "ja": "しまの おみせで つかえます。",
+        "ko": "섬의 가게에서 쓸 수 있습니다."
+    },
+    "Coupons": {"en": "MEOW Coupons", "es": "Cupones vecinales", "fr": "Bons de commerce", "it": "Coupon civici", "de": "Camping-Coupons", "ja": "ふるさとチケット", "ko": "고향 티켓"},
+    "Coupons_Help": {
+        "en": "You can order things with them\nat the campground or change\nthem into Bells at the post\noffice.",
+        "es": "Con ellos encargas cosas en el\ncamping o los cambias por\nbayas en correos.",
+        "fr": "Ils servent à commander des\nobjets au camping, ou à avoir\ndes clochettes à la poste.",
+        "it": "Servono per ordinare oggetti\nal campeggio o per avere\nstelline all'ufficio postale.",
+        "de": "Damit bestellst du Sachen auf\ndem Campingplatz oder tauschst\nsie bei der Post in Sternis.",
+        "ja": "オートキャンプじょうで しなものを\nたのんだり、ゆうびんきょくで\nベルに かえたり できます。",
+        "ko": "오토캠핑장에서 물건을\n주문하거나 우체국에서 벨로\n바꿀 수 있습니다."
+    },
     "Permit": {"en": "Development Permit", "es": "Solicitud de alcalde", "fr": "Permis de construire", "it": "Licenza opere pubbliche", "de": "Genehmigung", "ja": "むらづくりの とどけで", "ko": "마을 조성 신청"},
     "Permit_Get": {"en": "Get", "es": "Aprobar", "fr": "Obtenir", "it": "Ottieni", "de": "Holen", "ja": "すませる", "ko": "완료"},
     "Permit_Help": {
@@ -129,6 +179,16 @@
         "de": "Verändere deine Stadt.",
         "ja": "むらを かえます。",
         "ko": "마을을 바꿉니다."
+    },
+    "TurnipPrice": {"en": "Turnip Price", "es": "Precio de los nabos", "fr": "Prix des navets", "it": "Prezzo delle rape", "de": "Rübenpreis", "ja": "カブの ねだん", "ko": "무값"},
+    "TurnipPrice_Help": {
+        "en": "What you get for a turnip from\nMonday to Saturday, up to 990\nBells. The next week brings\nnew prices.",
+        "es": "Lo que te dan por un nabo de\nlunes a sábado, hasta 990\nbayas. La semana siguiente\ntrae precios nuevos.",
+        "fr": "Ce que rapporte un navet du\nlundi au samedi, 990 clochettes\nau plus. La semaine suivante,\nles prix changent.",
+        "it": "Quanto ricevi per una rapa da\nlunedì a sabato, fino a 990\nstelline. La settimana dopo i\nprezzi cambiano.",
+        "de": "So viel bekommst du für eine\nRübe, von Montag bis Samstag,\nhöchstens 990 Sternis. Nächste\nWoche gibt es neue Preise.",
+        "ja": "げつようびから どようびまで\nカブ1つが いくらで うれるか\nきめます。990ベルまで。\nつぎの しゅうに かわります。",
+        "ko": "월요일부터 토요일까지 무\n하나를 파는 값입니다.\n990벨까지. 다음 주에는 값이\n바뀝니다."
     },
     "LocalFruit": {
         "en": "Local Fruit",
@@ -347,6 +407,53 @@
         "de": "Mach das Spiel schneller.",
         "ja": "ゲームを はやく します。",
         "ko": "게임을 빠르게 합니다."
+    },
+    "Clock": {"en": "Date and Time", "es": "Fecha y hora", "fr": "Date et heure", "it": "Data e ora", "de": "Datum und Uhrzeit", "ja": "ひにちと じかん", "ko": "날짜와 시간"},
+    "Clock_Set": {"en": "Set", "es": "Ajustar", "fr": "Régler", "it": "Regola", "de": "Stellen", "ja": "あわせる", "ko": "맞추기"},
+    "Clock_Help": {
+        "en": "Sets the clock of the game.\nThe clock of your console\nstays as it is.",
+        "es": "Ajusta el reloj del juego. El\nreloj de tu consola no cambia.",
+        "fr": "Règle l'horloge du jeu. Celle\nde ta console ne change pas.",
+        "it": "Regola l'orologio del gioco.\nQuello della console resta\ncom'è.",
+        "de": "Stellt die Uhr im Spiel. Die\nUhr deiner Konsole bleibt,\nwie sie ist.",
+        "ja": "ゲームの とけいを あわせます。\nほんたいの とけいは\nかわりません。",
+        "ko": "게임의 시계를 맞춥니다.\n본체의 시계는 바뀌지\n않습니다."
+    },
+    "Clock_Ask": {
+        "en": "If you pick another day, the\ngame saves and that day\nbegins. Going back or to a\nnew week spoils turnips.",
+        "es": "Si eliges otro día, el juego\nguarda y empieza ese día. Al\nretroceder o cambiar de\nsemana, los nabos se pudren.",
+        "fr": "Si tu choisis un autre jour,\nle jeu sauvegarde et ce jour\ncommence. En arrière ou une\nautre semaine : navets gâtés.",
+        "it": "Con un altro giorno il gioco\nsalva e quel giorno comincia.\nSe torni indietro o cambi\nsettimana, le rape marciscono.",
+        "de": "Bei einem anderen Tag speichert\ndas Spiel, und der Tag beginnt.\nGehst du zurück oder in eine\nneue Woche, verderben Rüben.",
+        "ja": "べつの ひに すると、セーブして\nその ひが はじまります。\nまえの ひや つぎの しゅうに\nすると カブが くさります。",
+        "ko": "다른 날로 바꾸면 저장한 뒤\n그날이 시작됩니다. 이전\n날이나 다음 주로 바꾸면\n무가 썩습니다."
+    },
+    "Clock_Outside_Text": {
+        "en": "This only works outside, in\nyour town or in front of the\nshops.",
+        "es": "Solo funciona al aire libre,\nen tu pueblo o delante de las\ntiendas.",
+        "fr": "Ça ne marche que dehors, dans\nta ville ou devant les\nmagasins.",
+        "it": "Funziona solo all'aperto,\nnella tua città o davanti ai\nnegozi.",
+        "de": "Das geht nur draußen, in\ndeiner Stadt oder vor den\nLäden.",
+        "ja": "むらの そとか、おみせの まえで\nだけ できます。",
+        "ko": "건물 밖, 마을이나 가게\n앞에서만 할 수 있습니다."
+    },
+    "Clock_Introduction_Text": {
+        "en": "First finish moving in, then\nyou can set the clock.",
+        "es": "Termina primero de instalarte\nen el pueblo. Después podrás\najustar el reloj.",
+        "fr": "Finis d'abord de t'installer.\nEnsuite, tu pourras régler\nl'horloge.",
+        "it": "Finisci prima di trasferirti,\npoi potrai regolare\nl'orologio.",
+        "de": "Beende zuerst deinen Einzug.\nDann kannst du die Uhr\nstellen.",
+        "ja": "さきに ひっこしを おえて\nください。そのあとで とけいを\nあわせられます。",
+        "ko": "먼저 이사를 마치세요.\n그다음에 시계를 맞출 수\n있습니다."
+    },
+    "Clock_Busy_Text": {
+        "en": "Somebody is walking with you,\nor the town is not ready yet.\nTry again later.",
+        "es": "Alguien te acompaña o el\npueblo aún no está listo.\nInténtalo más tarde.",
+        "fr": "Quelqu'un t'accompagne, ou la\nville n'est pas encore prête.\nRéessaie plus tard.",
+        "it": "Qualcuno ti accompagna o la\ncittà non è ancora pronta.\nRiprova più tardi.",
+        "de": "Jemand begleitet dich gerade,\noder die Stadt ist noch nicht\nfertig. Versuche es später\nnoch einmal.",
+        "ja": "だれかと いっしょに あるいて\nいるか、むらの じゅんびが\nまだです。あとで もういちど\nためして ください。",
+        "ko": "누군가와 함께 걷고 있거나\n마을이 아직 준비되지\n않았습니다. 나중에 다시\n해 보세요."
     },
     "FastGame": {"en": "Fast Game", "es": "Juego rápido", "fr": "Jeu rapide", "it": "Gioco veloce", "de": "Schnelles Spiel", "ja": "はやい ゲーム", "ko": "빠른 게임"},
     "FastGame_Help": {

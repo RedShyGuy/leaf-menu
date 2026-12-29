@@ -28,6 +28,7 @@
 006AB5C0 _Z9GetDesignt # GetDesign(unsigned short)
 0018EC74 _ZN10BgModelMgr9GetLoaderEjj # BgModelMgr::GetLoader(unsigned int, unsigned int)
 00951884 _ZN10CameraGame11s_pInstanceE # CameraGame::s_pInstance
+003036A4 _ZN10SvEncValue3SetEj # SvEncValue::Set(unsigned int)
 005CE494 _ZN10SvStrcData9UnlockPwpE13SvPwpUnlockId # SvStrcData::UnlockPwp(SvPwpUnlockId)
 0095D73C _ZN10TourResult11s_pInstanceE # TourResult::s_pInstance
 0032D0A4 _ZN13SvPlayerHouse16SetExterior2RoofEPK8SvFgName # SvPlayerHouse::SetExterior2Roof(SvFgName const*)
@@ -49,7 +50,9 @@
 0056E93C _ZN4item7GetNameEPN6script7WordPtrERK8SvFgNamePv # item::GetName(script::WordPtr*, SvFgName const&, void*)
 002FF76C _ZN4item8GetIndexERK8SvFgName # item::GetIndex(SvFgName const&)
 002FD4D8 _ZN4time10Func2FD4D8EPKN2nn3fnd18DateTimeParametersES4_b # time::Func2FD4D8(nn::fnd::DateTimeParameters const*, nn::fnd::DateTimeParameters const*, bool)
+0056C08C _ZN4time10SaveOffsetEv # time::SaveOffset()
 002FB354 _ZN4time13SvTimeIsValidEPK6SvTime # time::SvTimeIsValid(SvTime const*)
+0056DC84 _ZN4time14SetCurrentDateERKN2nn3fnd18DateTimeParametersE # time::SetCurrentDate(nn::fnd::DateTimeParameters const&)
 002FB3C8 _ZN4time18SvTimeToParametersEPK6SvTime # time::SvTimeToParameters(SvTime const*)
 00316F40 _ZN5Field5GetBgEii # Field::GetBg(int, int)
 00614B90 _ZN5fgobj10Func614B90EiiPKN2nn4math4VEC3E # fgobj::Func614B90(int, int, nn::math::VEC3 const*)
@@ -95,6 +98,7 @@
 0095036C _ZN8BsGrowUp11s_pInstanceE # BsGrowUp::s_pInstance
 00950364 _ZN8BsGrowUp12s_LastMinuteE # BsGrowUp::s_LastMinute
 00951158 _ZN8BsNpcMgr11s_pInstanceE # BsNpcMgr::s_pInstance
+006B9808 _ZN8SvCensus16UpdateAbdBalanceEi # SvCensus::UpdateAbdBalance(int)
 006BC8A4 _ZN8SvFgName10MakeOfKindEhj # SvFgName::MakeOfKind(unsigned char, unsigned int)
 006BA8C8 _ZN8SvFgName15IsSaplingFgKindEh # SvFgName::IsSaplingFgKind(unsigned char)
 002FCD48 _ZN8SvFgName17IsGrownTreeFgKindEh # SvFgName::IsGrownTreeFgKind(unsigned char)
@@ -113,6 +117,7 @@
 002FCBC4 _ZNK8SvFgName7GetKindEv # SvFgName::GetKind() const
 002FCCD0 _ZNK8SvFgName9GetFgKindEv # SvFgName::GetFgKind() const
 002FE90C _ZNK8SvFgName9IsEggRockEv # SvFgName::IsEggRock() const
+00951155 g_Byte0x951155 # g_Byte0x951155
 0095D35C g_SvIsSaving # g_SvIsSaving
 00951810 g_pOutdoorViewMgr # g_pOutdoorViewMgr
 007B1630 nngxAdd3DCommand # nngxAdd3DCommand

@@ -1,6 +1,7 @@
 // The pages of the menu and what the framework needs to know of this project.
 
 #include "common/dSettings.h"
+#include "game/dClock.h"
 #include "game/dFastText.h"
 #include "game/dGameSpeed.h"
 #include "items/dItemBuilder.h"
@@ -10,6 +11,7 @@
 #include "leaf/dPlugin.h"
 #include "leaf/dUpdate.h"
 #include "online/dFriendSession.h"
+#include "player/dMoney.h"
 #include "player/dPermit.h"
 #include "player/dPockets.h"
 #include "player/dWalkOver.h"
@@ -21,6 +23,7 @@
 #include "town/dGrassEditor.h"
 #include "town/dShells.h"
 #include "town/dShops.h"
+#include "town/dTurnips.h"
 #include "villagers/dMoving.h"
 
 Settings g_Settings;
@@ -29,12 +32,20 @@ namespace {
 const char* const FRUITS[] = {"Fruit_Apple", "Fruit_Orange", "Fruit_Pear", "Fruit_Peach", "Fruit_Cherry"};
 const char* const SHAPES[] = {"Shape_Triangles", "Shape_Circles", "Shape_Squares"};
 
+constexpr leaf::Entry MONEY_ENTRIES[] = {
+    leaf::Number("Wallet", money::WALLET_MAX, money::GetWallet, money::SetWallet).Help("Wallet_Help"),
+    leaf::Number("Savings", money::SAVINGS_MAX, money::GetSavings, money::SetSavings).Help("Savings_Help"),
+    leaf::Number("Medals", money::MEDALS_MAX, money::GetMedals, money::SetMedals).Help("Medals_Help"),
+    leaf::Number("Coupons", money::COUPONS_MAX, money::GetCoupons, money::SetCoupons).Help("Coupons_Help"),
+};
+
 constexpr leaf::Entry PLAYER_ENTRIES[] = {
     leaf::Switch("WalkOver", &g_Settings.isWalkingOver)
         .Help("WalkOver_Help")
         .EachFrame(walkover::Update)
         .OnChange(walkover::Change),
     leaf::Switch("StackItems", &g_Settings.areItemsStacked).Help("StackItems_Help"),
+    leaf::Folder("Money", MONEY_ENTRIES).Help("Money_Help"),
     leaf::Button("Permit", permit::Get).Verb("Permit_Get").Help("Permit_Help"),
 };
 
@@ -49,6 +60,7 @@ constexpr leaf::Entry TOWN_ENTRIES[] = {
     leaf::Switch("KeepBushSize", &g_Settings.isBushSizeKept).Help("KeepBushSize_Help"),
     leaf::Switch("KeepFlowers", &g_Settings.areFlowersKept).Help("KeepFlowers_Help"),
     leaf::Switch("OpenShops", &g_Settings.areShopsOpen).Help("OpenShops_Help"),
+    leaf::Number("TurnipPrice", turnips::PRICE_MAX, turnips::GetPrice, turnips::SetPrice).Help("TurnipPrice_Help"),
     leaf::Choice("LocalFruit", FRUITS, fruit::Get, fruit::Set).Help("LocalFruit_Help"),
     leaf::Choice("GrassShape", SHAPES, grass::Get, grass::Set).Help("GrassShape_Help"),
 };
@@ -59,6 +71,7 @@ constexpr leaf::Entry VILLAGER_ENTRIES[] = {
 };
 
 constexpr leaf::Entry GAME_ENTRIES[] = {
+    leaf::Button("Clock", gameclock::Open).Verb("Clock_Set").Help("Clock_Help"),
     leaf::Switch("FastGame", &g_Settings.isGameFast)
         .Help("FastGame_Help")
         .EachFrame(gamespeed::Update)

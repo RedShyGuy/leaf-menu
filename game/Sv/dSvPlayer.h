@@ -47,8 +47,11 @@ struct SvPlayerFlags
     /* 0x0019.7 */ u8 knowsPermitRequirements : 1;
     /* 0x001A.0 */ u8 tomNookToldYouFirstPayment : 1;
     /* 0x001A.1 */ u8 unk_0x1A_1 : 7;
+    /* 0x001B */ u8 unk_0x1B[0x10];
+    /* 0x002B.0 */ u8 unk_0x2B_0 : 7;
+    /* 0x002B.7 */ u8 isTownUpdateDue : 1; // the town gets what the update of the game adds (no villagers and no new day until then)
 };
-ASSERT_SIZE(SvPlayerFlags, 0x1B);
+ASSERT_SIZE(SvPlayerFlags, 0x2C);
 
 // what has happened to a player today: the day change clears all of it (only what is used is named)
 struct SvPlayerDayFlags
@@ -114,11 +117,17 @@ struct SvPlayer
     /* 0x569C */ u8 badgeLevels[BADGE_NUM]; // 0: none
     /* 0x56B4 */ u8 unk_0x56B4[0x4C];
     /* 0x5700 */ SvPlayerFlags playerFlags;
-    /* 0x571B */ u8 unk_0x571B[0x14B5];
+    /* 0x572C */ u8 unk_0x572C[0x1460];
+    /* 0x6B8C */ SvEncValue bankAmount; // the savings
+    /* 0x6B94 */ u8 unk_0x6B94[8];
+    /* 0x6B9C */ SvEncValue medalAmount;
+    /* 0x6BA4 */ u8 unk_0x6BA4[0x2C];
     /* 0x6BD0 */ SvPlayerInventory inventory;
     /* 0x6C20 */ u8 unk_0x6C20[0x2E8];
     /* 0x6F08 */ SvEncValue pocketMoney; // the wallet
-    /* 0x6F10 */ u8 unk_0x6F10[0x2067];
+    /* 0x6F10 */ u8 unk_0x6F10[0x1E0C];
+    /* 0x8D1C */ SvEncValue meowCoupons; // without those the game still has to add
+    /* 0x8D24 */ u8 unk_0x8D24[0x253];
     /* 0x8F77 */ SvPlayerDayFlags dayFlags;
     /* 0x8F84 */ u8 unk_0x8F84[0x14F6];
     /* 0xA47A */ SvFgName townFruit; // the fruit of the own town
@@ -131,8 +140,11 @@ static_assert(offsetof(SvPlayer, playerMii) == 0x5498);
 static_assert(offsetof(SvPlayer, mannequins) == 0x5544);
 static_assert(offsetof(SvPlayer, badgeLevels) == 0x569C);
 static_assert(offsetof(SvPlayer, playerFlags) == 0x5700);
+static_assert(offsetof(SvPlayer, bankAmount) == 0x6B8C);
+static_assert(offsetof(SvPlayer, medalAmount) == 0x6B9C);
 static_assert(offsetof(SvPlayer, inventory) == 0x6BD0);
 static_assert(offsetof(SvPlayer, pocketMoney) == 0x6F08);
+static_assert(offsetof(SvPlayer, meowCoupons) == 0x8D1C);
 static_assert(offsetof(SvPlayer, dayFlags) == 0x8F77);
 static_assert(offsetof(SvPlayer, townFruit) == 0xA47A);
 

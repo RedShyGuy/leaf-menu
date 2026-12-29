@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Sv/dSvFgName.h"
 #include "Sv/dSvHouse.h"
+#include "Sv/dSvPlayerInventory.h"
 #include "time/time_Api.h"
 
 #pragma pack(push, 1)
@@ -47,6 +48,18 @@ struct SvTownDayInfo
 };
 ASSERT_SIZE(SvTownDayInfo, 0x1A);
 
+// what the shop pays for turnips in a week
+struct SvTurnipPrices
+{
+    static const u32 PRICE_NUM = 14; // two for each day from Sunday on: before and from 12:00
+    static const u32 MONDAY = 2;     // (those of Sunday are not used for buying)
+
+    /* 0x0000 */ SvEncValue basePrice;
+    /* 0x0008 */ SvEncValue prices[PRICE_NUM];
+    /* 0x0078 */ u8 unk_0x78[8];
+};
+ASSERT_SIZE(SvTurnipPrices, 0x80);
+
 // (cut off, only what is used is named)
 struct SvTownData
 {
@@ -59,9 +72,12 @@ struct SvTownData
     /* 0xA4DC */ SvPlayerHouse houses[HOUSE_NUM]; // of the players
     /* 0xED7C */ u8 unk_0xED7C[0x92];
     /* 0xEE0E */ SvTownDayInfo dayInfo;
-    /* 0xEE28 */ u8 unk_0xEE28[0xDC6A];
+    /* 0xEE28 */ u8 unk_0xEE28[0x8B7C];
+    /* 0x179A4 */ SvTurnipPrices turnipPrices;
+    /* 0x17A24 */ u8 unk_0x17A24[0x506E];
     /* 0x1CA92 */ SvIslandMap islandMap;
 };
 #pragma pack(pop)
 static_assert(offsetof(SvTownData, dayInfo) == 0xEE0E);
+static_assert(offsetof(SvTownData, turnipPrices) == 0x179A4);
 static_assert(offsetof(SvTownData, islandMap) == 0x1CA92);

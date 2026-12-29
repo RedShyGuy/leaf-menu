@@ -48,6 +48,7 @@ Every entry has a help text on the upper screen.
 |---|---|
 | **Walk Over Objects** | Walk over roofs and water and through trees and furniture. Rooms keep their walls. |
 | **Stack Items** | Fruit, turnips and paper you pick up go onto a stack in your pockets, even when they are full. Bells go into the wallet first. |
+| **Money** | Enter the Bells in your wallet, your savings, your medals and your MEOW Coupons. |
 | **Development Permit** | Get the permit at once. If you still live in a tent, you pick a roof and your house is built too. |
 
 ### Town
@@ -64,6 +65,7 @@ Every entry has a help text on the upper screen.
 | **Keep Bush Size** | Young bushes stay as small as they are. |
 | **Protect Flowers** | Flowers do not break when you run over them, in your town also not under visitors. |
 | **Shops Always Open** | The shops are open day and night (not for your visitors). |
+| **Turnip Price** | What you get for a turnip, one price for the whole week |
 | **Local Fruit** | Choose which fruit counts as local. |
 | **Grass Shape** | Triangles, circles or squares |
 
@@ -78,6 +80,7 @@ Every entry has a help text on the upper screen.
 
 | | |
 |---|---|
+| **Date and Time** | Set the clock of the game in its own window. On another day the game saves and starts that day. |
 | **Fast Game** | The game runs up to twice as fast (at normal speed with other players). |
 | **Fast Text** | In a talk, the whole page is there at once. |
 | **Updates** | Looks for a new version of the menu on the title screen, see [Update](#update). |

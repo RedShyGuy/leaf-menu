@@ -18,6 +18,10 @@ inline const nn::fnd::DateTimeParameters* GetCurrentDate()
 {
     return &s_CurrentDate;
 }
+// changes the clock of the game, not the one of the console
+void SetCurrentDate(const nn::fnd::DateTimeParameters& date);
+// puts the difference to the clock of the console into the save
+void SaveOffset();
 bool SvTimeIsValid(const SvTime* time);
 nn::fnd::DateTimeParameters SvTimeToParameters(const SvTime* time);
 // the whole days from b to a

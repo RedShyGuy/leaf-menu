@@ -24,6 +24,7 @@ struct SvEncValue
 {
     SvEncValue() = delete;
 
+    void Set(u32 value);
     u32 Get() const;
 
     /* 0x0000 */ u8 data[8];
