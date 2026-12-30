@@ -1,0 +1,33 @@
+# Builds the menu for all versions of the game after every push. The .zip is under "Artifacts" of the run. It is only for
+# testing: a release also needs the files that are signed with the private key, and that key never goes to GitHub.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # devkitARM with gcc 16.1.0, CMake, Ninja and Python
+    container: devkitpro/devkitarm:20260610
+    steps:
+      - uses: actions/checkout@v7
+      # (CMake downloads the release of leaf-menu-framework that CMakeLists.txt names)
+      - run: cmake --preset default
+      - run: cmake --build --preset default
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build/default/leaf-menu-*.zip
+          archive: false
+          if-no-files-found: error

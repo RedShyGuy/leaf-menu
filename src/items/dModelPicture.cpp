@@ -3,9 +3,9 @@
 #include <cstddef>
 #include <cstring>
 
+#include "common/dFileRead.h"
 #include "nw/gfx/res/gfx_ResGraphicsFile.h"
 #include "nw/gfx/res/gfx_ResModel.h"
-#include "sead/seadFileDevice.h"
 #include "sead/seadFixedSafeString.h"
 #include "sead/seadHeap.h"
 #include "sead/seadHeapMgr.h"
@@ -14,6 +14,7 @@
 namespace modelpicture {
 namespace {
 namespace res = nw::gfx::res;
+using fileread::ReadAt;
 
 const s32 PICTURE_SIZE = leaf::Catalog::PICTURE_SIZE;
 // the picture is drawn larger and then made smaller, for smooth edges
@@ -325,12 +326,6 @@ void FitVertices(s32 vertexNum, f32 size)
 }
 
 // --- the file
-
-bool ReadAt(ssys::ma::File* file, u32 offset, void* buffer, s32 size)
-{
-    return size > 0 && file->m_pDevice->trySeek(&file->m_Handle, offset, sead::FileDevice::SEEK_ORIGIN_BEGIN) &&
-           file->Read(static_cast<u8*>(buffer), size) == static_cast<u32>(size);
-}
 
 bool IsName(const char* name, const char* other)
 {

@@ -7,6 +7,7 @@
 #include "Other/dSoPaCaWindowBase.h"
 #include "Sv/dSvCensus.h"
 #include "Sv/dSvPlayer.h"
+#include "common/dFileRead.h"
 #include "common/dSettings.h"
 #include "common/dState.h"
 #include "leaf/dHook.h"
@@ -15,7 +16,6 @@
 #include "nw/lyt/lyt_Pane.h"
 #include "nw/lyt/lyt_TexMap.h"
 #include "script/dUiMgr.h"
-#include "sead/seadFileDevice.h"
 #include "sead/seadFixedSafeString.h"
 #include "sead/seadHeap.h"
 #include "ssys/ma/dAllocator.h"
@@ -31,6 +31,8 @@ LEAF_HOOK(CensusValueShown, bool (*)(u32 value));
 
 namespace census {
 namespace {
+using fileread::ReadAt;
+
 // --- the page
 
 // The player for the TPC: only his flags are here, the save stays as it is.
@@ -128,12 +130,6 @@ s32 s_ClosedFrames;
 sead::Heap* GetHeap()
 {
     return ssys::ma::lyt::GetDeviceAllocator()->m_pHeap;
-}
-
-bool ReadAt(ssys::ma::File* file, u32 offset, void* buffer, u32 size)
-{
-    return file->m_pDevice->trySeek(&file->m_Handle, offset, sead::FileDevice::SEEK_ORIGIN_BEGIN) &&
-           file->Read(static_cast<u8*>(buffer), size) == size;
 }
 
 bool IsName(const char16* name, const char* other)

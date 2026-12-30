@@ -126,6 +126,8 @@ The result is `build/default/leaf-menu-<version>.zip`. CMake downloads
 [leaf-menu-framework](https://github.com/RedShyGuy/leaf-menu-framework), which has the menu itself, the windows and the loader. If
 its repository lies beside this one, that folder is used instead.
 
+GitHub also builds every push by itself: the .zip is in the run under *Actions*. It is only for testing.
+
 For a release on GitHub, `cmake --preset release` and `cmake --build --preset release` make the folder `build/release/release`: the
 .zip and the signed files that the menu downloads for its update. Only the owner of the private key can do this. The tag is
 `v<version>`, and all files of the folder belong to the release.

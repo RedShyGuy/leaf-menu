@@ -2,13 +2,13 @@
     "Title": {"en": "Leaf Menu", "es": "Leaf Menu", "fr": "Leaf Menu", "it": "Leaf Menu", "de": "Leaf Menu", "ja": "Leaf Menu", "ko": "Leaf Menu"},
     "Player": {"en": "Player", "es": "Jugador", "fr": "Joueur", "it": "Giocatore", "de": "Spieler", "ja": "プレイヤー", "ko": "플레이어"},
     "Player_Help": {
-        "en": "Change your player.",
-        "es": "Cambia tu jugador.",
-        "fr": "Modifie ton personnage.",
-        "it": "Cambia il tuo personaggio.",
-        "de": "Verändere deinen Spieler.",
-        "ja": "プレイヤーを かえます。",
-        "ko": "플레이어를 바꿉니다."
+        "en": "Movement, pockets, money and\nmore for your own player.",
+        "es": "Movimiento, bolsillos, dinero\ny más para tu jugador.",
+        "fr": "Déplacements, poches, argent\net plus pour ton personnage.",
+        "it": "Movimento, tasche, denaro e\naltro per il tuo personaggio.",
+        "de": "Bewegung, Taschen, Geld und\nmehr für deinen Spieler.",
+        "ja": "いどう、もちもの、おカネなど\nじぶんの プレイヤーの せってい。",
+        "ko": "이동, 주머니, 돈 등\n내 플레이어에 대한 설정입니다."
     },
     "WalkOver": {"en": "Walk Over Objects", "es": "Andar por todo", "fr": "Marcher partout", "it": "Cammina ovunque", "de": "Überall laufen", "ja": "どこでも あるける", "ko": "어디든 걷기"},
     "WalkOver_Help": {
@@ -182,13 +182,13 @@
     "Roof_Green": {"en": "Green Roof", "es": "Tejado verde", "fr": "Toit vert", "it": "Tetto verde", "de": "Gründach", "ja": "みどりのやね", "ko": "녹색 지붕"},
     "Town": {"en": "Town", "es": "Pueblo", "fr": "Ville", "it": "Città", "de": "Stadt", "ja": "むら", "ko": "마을"},
     "Town_Help": {
-        "en": "Change your town.",
-        "es": "Cambia tu pueblo.",
-        "fr": "Modifie ta ville.",
-        "it": "Cambia la tua città.",
-        "de": "Verändere deine Stadt.",
-        "ja": "むらを かえます。",
-        "ko": "마을을 바꿉니다."
+        "en": "Items, grass, plants, shops\nand more in your town.",
+        "es": "Objetos, hierba, plantas,\ntiendas y más en tu pueblo.",
+        "fr": "Objets, herbe, plantes,\nmagasins et plus dans ta\nville.",
+        "it": "Oggetti, erba, piante, negozi\ne altro nella tua città.",
+        "de": "Items, Gras, Pflanzen, Läden\nund mehr in deiner Stadt.",
+        "ja": "アイテム、くさ、しょくぶつ、\nおみせなど むらの せってい。",
+        "ko": "아이템, 풀, 식물, 가게 등\n마을에 대한 설정입니다."
     },
     "TurnipPrice": {"en": "Turnip Price", "es": "Precio de los nabos", "fr": "Prix des navets", "it": "Prezzo delle rape", "de": "Rübenpreis", "ja": "カブの ねだん", "ko": "무값"},
     "TurnipPrice_Help": {
@@ -380,13 +380,13 @@
     "Shape_Squares": {"en": "Squares", "es": "Cuadrados", "fr": "Carrés", "it": "Quadrati", "de": "Quadrate", "ja": "しかく", "ko": "네모"},
     "Villagers": {"en": "Villagers", "es": "Vecinos", "fr": "Habitants", "it": "Abitanti", "de": "Bewohner", "ja": "じゅうみん", "ko": "주민"},
     "Villagers_Help": {
-        "en": "Change who lives in your town.",
-        "es": "Cambia quién vive en tu\npueblo.",
-        "fr": "Modifie qui vit dans ta ville.",
-        "it": "Cambia chi vive nella tua\ncittà.",
-        "de": "Verändere, wer in deiner\nStadt wohnt.",
-        "ja": "むらの じゅうみんを かえます。",
-        "ko": "마을의 주민을 바꿉니다."
+        "en": "Decide whether villagers move\nin and out on their own.",
+        "es": "Decide si los vecinos pueden\nmudarse por su cuenta.",
+        "fr": "Décide si les habitants\npeuvent emménager et partir\nd'eux-mêmes.",
+        "it": "Decidi se gli abitanti possono\ntrasferirsi da soli.",
+        "de": "Bestimme, ob Bewohner von\nselbst ein- und ausziehen.",
+        "ja": "じゅうみんが かってに\nひっこすか どうかを\nきめます。",
+        "ko": "주민이 스스로 이사 오거나\n이사 가는지를 정합니다."
     },
     "NoMovingOut": {"en": "Nobody Moves Away", "es": "Nadie se muda", "fr": "Personne ne déménage", "it": "Nessuno se ne va", "de": "Niemand zieht aus", "ja": "だれも ひっこさない", "ko": "아무도 이사 가지 않기"},
     "NoMovingOut_Help": {
@@ -410,13 +410,13 @@
     },
     "Game": {"en": "Game", "es": "Juego", "fr": "Jeu", "it": "Gioco", "de": "Spiel", "ja": "ゲーム", "ko": "게임"},
     "Game_Help": {
-        "en": "Speed up the game.",
-        "es": "Acelera el juego.",
-        "fr": "Accélère le jeu.",
-        "it": "Velocizza il gioco.",
-        "de": "Mach das Spiel schneller.",
-        "ja": "ゲームを はやく します。",
-        "ko": "게임을 빠르게 합니다."
+        "en": "The date and time, the speed\nof the game and the updates\nof this menu.",
+        "es": "La fecha y la hora, la\nvelocidad del juego y las\nactualizaciones del menú.",
+        "fr": "La date et l'heure, la vitesse\ndu jeu et les mises à jour\ndu menu.",
+        "it": "La data e l'ora, la velocità\ndel gioco e gli aggiornamenti\ndel menu.",
+        "de": "Datum und Uhrzeit, das Tempo\nim Spiel und die Updates für\ndieses Menü.",
+        "ja": "ひづけと じかん、ゲームの\nはやさ、メニューの\nアップデートの せってい。",
+        "ko": "날짜와 시간, 게임 속도,\n이 메뉴의 업데이트를\n설정합니다."
     },
     "Clock": {"en": "Date and Time", "es": "Fecha y hora", "fr": "Date et heure", "it": "Data e ora", "de": "Datum und Uhrzeit", "ja": "ひにちと じかん", "ko": "날짜와 시간"},
     "Clock_Set": {"en": "Set", "es": "Ajustar", "fr": "Régler", "it": "Regola", "de": "Stellen", "ja": "あわせる", "ko": "맞추기"},

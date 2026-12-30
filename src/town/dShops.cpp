@@ -1,8 +1,8 @@
 #include "town/dShops.h"
 
 #include "common/dSettings.h"
+#include "common/dState.h"
 #include "leaf/dHook.h"
-#include "netgame/netgame_Api.h"
 #include "nn/fnd/fnd_DateTime.h"
 #include "time/time_Api.h"
 
@@ -18,8 +18,7 @@ nn::fnd::DateTimeParameters s_Date;
 // (as a guest the shops are those of the host)
 bool IsAlwaysOpen()
 {
-    return g_Settings.areShopsOpen && netgame::GetNetgameType() != netgame::TYPE_DREAM &&
-           (!netgame::IsMultiPlayer() || netgame::GetMyPlayerNo() == netgame::PLAYER_NO_HOST);
+    return g_Settings.areShopsOpen && state::IsOwnTown();
 }
 
 // the date that a shop compares with its hours

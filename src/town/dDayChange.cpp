@@ -65,8 +65,8 @@ Unit GetUnit(u32 index, s32 columnNum)
     return {(acre % columnNum + 1) * ACRE_SIZE + unit % ACRE_SIZE, (acre / columnNum + 1) * ACRE_SIZE + unit / ACRE_SIZE};
 }
 
-// the own town, not a visit
-bool IsOwnTown()
+// the own town without visitors
+bool IsAloneInOwnTown()
 {
     return GetGardenPlus() != NULL && !netgame::IsMultiPlayer() && netgame::GetNetgameType() == netgame::TYPE_NONE;
 }
@@ -223,7 +223,7 @@ void KeepTown(const Update& update)
     const bool isNeeded = g_Settings.isGrassKept || g_Settings.areItemsKept || g_Settings.arePlantsKept ||
                           g_Settings.isTreeSizeKept || g_Settings.isBushSizeKept;
     // (a new town has no day before: the game makes its grass and its trees)
-    if (!isNeeded || !IsOwnTown() || !time::SvTimeIsValid(&garden->data.townData.dayInfo.savedTime)) {
+    if (!isNeeded || !IsAloneInOwnTown() || !time::SvTimeIsValid(&garden->data.townData.dayInfo.savedTime)) {
         update();
         return;
     }
@@ -288,7 +288,7 @@ bool IsNew(const Vector2i& unit, u8 structure)
 // Without isPlaced it only makes the ground.
 void OnStructureUnits(const Vector2i* unit, u8 structure, FieldName field, bool isPlaced)
 {
-    const bool isKept = g_Settings.areItemsKept && IsOwnTown() && !IsNew(*unit, structure);
+    const bool isKept = g_Settings.areItemsKept && IsAloneInOwnTown() && !IsNew(*unit, structure);
     Func5282E0(unit, structure, field, isPlaced && !isKept);
 }
 } // namespace
