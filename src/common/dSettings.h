@@ -24,6 +24,7 @@ struct Settings
     u8 isMovingOutStopped;
     u8 isMovingInStopped;
     u8 areItemsStacked;
+    u8 isCensusShown;
 };
 
 extern Settings g_Settings;

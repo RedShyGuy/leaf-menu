@@ -3,8 +3,8 @@
 #include "Sv/dSvGardenPlus.h"
 #include "Sv/dSvNpc.h"
 #include "common/dSettings.h"
+#include "common/dState.h"
 #include "leaf/dHook.h"
-#include "netgame/netgame_Api.h"
 
 // all in the day change of the villagers, in this order
 LEAF_HOOK(VillagersLeave, bool (*)(SvVillagers* villagers));
@@ -13,13 +13,6 @@ LEAF_HOOK(VillagerWish, void (*)(SvVillagers* villagers));
 
 namespace moving {
 namespace {
-// (a guest has the town of the host in memory)
-bool IsOwnTown()
-{
-    return netgame::GetNetgameType() != netgame::TYPE_DREAM &&
-           (!netgame::IsMultiPlayer() || netgame::GetMyPlayerNo() == netgame::PLAYER_NO_HOST);
-}
-
 // As when the player asks the villager to stay. Who has packed already is not asked anymore.
 void EndWish(SvVillagers* villagers)
 {
@@ -42,7 +35,7 @@ void SendAway(SvNpcData* data)
 bool OnVillagersLeave(SvVillagers* villagers)
 {
     const bool hasLeft = villagers->RemoveMovingOutVillager();
-    if (IsOwnTown()) {
+    if (state::IsOwnTown()) {
         if (g_Settings.isMovingOutStopped) {
             EndWish(villagers);
         }
@@ -55,13 +48,13 @@ bool OnVillagersLeave(SvVillagers* villagers)
 
 bool OnVillagerArrives(SvVillagers* villagers, s32 days, bool isRandom)
 {
-    return Func10CB0C(villagers, days, isRandom && !(g_Settings.isMovingInStopped && IsOwnTown()));
+    return Func10CB0C(villagers, days, isRandom && !(g_Settings.isMovingInStopped && state::IsOwnTown()));
 }
 
 // a villager gets the wish to move away
 void OnVillagerWish(SvVillagers* villagers)
 {
-    if (!g_Settings.isMovingOutStopped || !IsOwnTown()) {
+    if (!g_Settings.isMovingOutStopped || !state::IsOwnTown()) {
         villagers->Func110448();
     }
 }

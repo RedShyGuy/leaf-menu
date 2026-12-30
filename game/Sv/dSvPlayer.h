@@ -50,8 +50,12 @@ struct SvPlayerFlags
     /* 0x001B */ u8 unk_0x1B[0x10];
     /* 0x002B.0 */ u8 unk_0x2B_0 : 7;
     /* 0x002B.7 */ u8 isTownUpdateDue : 1; // the town gets what the update of the game adds (no villagers and no new day until then)
+    /* 0x002C */ u8 unk_0x2C[3];
+    /* 0x002F.0 */ u8 unk_0x2F_0 : 6;
+    /* 0x002F.6 */ u8 canUseCensusMenu : 1; // the TPC has the page of the census (the game never sets it)
+    /* 0x002F.7 */ u8 unk_0x2F_7 : 1;
 };
-ASSERT_SIZE(SvPlayerFlags, 0x2C);
+ASSERT_SIZE(SvPlayerFlags, 0x30);
 
 // what has happened to a player today: the day change clears all of it (only what is used is named)
 struct SvPlayerDayFlags
@@ -117,7 +121,7 @@ struct SvPlayer
     /* 0x569C */ u8 badgeLevels[BADGE_NUM]; // 0: none
     /* 0x56B4 */ u8 unk_0x56B4[0x4C];
     /* 0x5700 */ SvPlayerFlags playerFlags;
-    /* 0x572C */ u8 unk_0x572C[0x1460];
+    /* 0x5730 */ u8 unk_0x5730[0x145C];
     /* 0x6B8C */ SvEncValue bankAmount; // the savings
     /* 0x6B94 */ u8 unk_0x6B94[8];
     /* 0x6B9C */ SvEncValue medalAmount;

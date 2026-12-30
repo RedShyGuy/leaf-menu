@@ -49,6 +49,7 @@ Every entry has a help text on the upper screen.
 | **Walk Over Objects** | Walk over roofs and water and through trees and furniture. Rooms keep their walls. |
 | **Stack Items** | Fruit, turnips and paper you pick up go onto a stack in your pockets, even when they are full. Bells go into the wallet first. |
 | **Money** | Enter the Bells in your wallet, your savings, your medals and your MEOW Coupons. |
+| **Town Census** | A third page in your TPC with 79 numbers about what you did in town. The game counts them but never shows them. |
 | **Development Permit** | Get the permit at once. If you still live in a tent, you pick a roof and your house is built too. |
 
 ### Town

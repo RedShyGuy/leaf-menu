@@ -14,3 +14,8 @@ public:
 };
 
 SvCensus* GetCensus();
+
+const u32 CENSUS_VALUE_SMARTPHONE_TICKETS = 79;
+
+// whether the page of the census has a row for the value
+bool IsCensusValueShown(u32 value);

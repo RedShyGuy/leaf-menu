@@ -84,6 +84,32 @@
             ]
         },
         {
+            "name": "CensusPlayer",
+            "calls": [
+                {"address": "0x002B7674", "original": "0xEB011113", "comment": "ChangeMenuWindow::SetupExtra: whether the TPC has the page of the census"},
+                {"address": "0x0025CDF4", "original": "0xEB027B33", "comment": "BsMenuPassport::Initialize: whether the TPC has pages"}
+            ]
+        },
+        {
+            "name": "CensusHeader",
+            "calls": [
+                {"address": "0x002CB784", "original": "0xEB0C7B38", "comment": "CensusContentList::SetHeaderText"}
+            ]
+        },
+        {
+            "name": "CensusTitle",
+            "calls": [
+                {"address": "0x002CBB1C", "original": "0xEB0C7A52", "comment": "CensusContentList::SetRow: the title of a value"}
+            ]
+        },
+        {
+            "name": "CensusValueShown",
+            "calls": [
+                {"address": "0x002CB910", "original": "0xEB0C120A", "comment": "CensusContentList::SetupScroll: the number of the rows"},
+                {"address": "0x002CBA04", "original": "0xEB0C11CD", "comment": "CensusContentList::SetRow"}
+            ]
+        },
+        {
             "name": "ShopMusicHour",
             "calls": [
                 {"address": "0x00586EBC", "original": "0xEB0008B9", "comment": "StageOpusShopBase::Update: the music for closing time"}

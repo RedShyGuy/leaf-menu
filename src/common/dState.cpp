@@ -17,4 +17,10 @@ leaf::Message CheckOwnTown()
     }
     return NULL;
 }
+
+bool IsOwnTown()
+{
+    return netgame::GetNetgameType() != netgame::TYPE_DREAM &&
+           (!netgame::IsMultiPlayer() || netgame::GetMyPlayerNo() == netgame::PLAYER_NO_HOST);
+}
 } // namespace state

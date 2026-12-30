@@ -11,6 +11,7 @@
 #include "leaf/dPlugin.h"
 #include "leaf/dUpdate.h"
 #include "online/dFriendSession.h"
+#include "player/dCensus.h"
 #include "player/dMoney.h"
 #include "player/dPermit.h"
 #include "player/dPockets.h"
@@ -46,6 +47,7 @@ constexpr leaf::Entry PLAYER_ENTRIES[] = {
         .OnChange(walkover::Change),
     leaf::Switch("StackItems", &g_Settings.areItemsStacked).Help("StackItems_Help"),
     leaf::Folder("Money", MONEY_ENTRIES).Help("Money_Help"),
+    leaf::Switch("Census", &g_Settings.isCensusShown).Help("Census_Help"),
     leaf::Button("Permit", permit::Get).Verb("Permit_Get").Help("Permit_Help"),
 };
 
@@ -126,6 +128,7 @@ void Start()
     flowers::Initialize();
     shops::Initialize();
     pockets::Initialize();
+    census::Initialize();
     moving::Initialize();
 }
 
@@ -136,6 +139,7 @@ void Update()
     itemplace::Update();
     flowers::Update();
     itembuilder::Update();
+    census::Update();
     protection::Update();
 }
 

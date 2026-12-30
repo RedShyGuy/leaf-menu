@@ -17,6 +17,7 @@
 002FF6CC _Z17SvGetPlayerSaveNoN7netgame8PlayerNoE # SvGetPlayerSaveNo(netgame::PlayerNo)
 005CEAA0 _Z18GetAttribute89155C14FieldAttribute # GetAttribute89155C(FieldAttribute)
 005CEDE0 _Z18HasAttributeFlag0114FieldAttribute # HasAttributeFlag01(FieldAttribute)
+005D10F8 _Z18IsCensusValueShownj # IsCensusValueShown(unsigned int)
 002FBA40 _Z18SvGetCurrentPlayerv # SvGetCurrentPlayer()
 0064FE68 _Z19GetPlayerActionInfoh # GetPlayerActionInfo(unsigned char)
 002FF1B8 _Z20GetAttribute95EA3DAtii9FieldName # GetAttribute95EA3DAt(int, int, FieldName)
@@ -122,6 +123,8 @@
 00951810 g_pOutdoorViewMgr # g_pOutdoorViewMgr
 007B1630 nngxAdd3DCommand # nngxAdd3DCommand
 0095D3F0 g_SystemTaskState # g_SystemTaskState
+00951014 g_Unknown951014 # g_Unknown951014
+00951010 _ZN14BsMenuPassport11s_pInstanceE # BsMenuPassport::s_pInstance
 00953CBC _ZN8HeapInit11s_pWorkHeapE # HeapInit::s_pWorkHeap
 005666F8 _Z10GetRandomFf # GetRandomF(float)
 00594EE0 _ZN7netgame13TramplePacket7ProcessEv # netgame::TramplePacket::Process()
