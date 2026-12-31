@@ -13,7 +13,7 @@ if(NOT EXISTS "${LEAF_FRAMEWORK}/framework/cmake/LeafMenu.cmake")
 endif()
 message(STATUS "leaf-menu-framework: ${LEAF_FRAMEWORK}")
 set(CMAKE_TOOLCHAIN_FILE "${LEAF_FRAMEWORK}/framework/cmake/toolchains/devkitarm.cmake")
-project(leaf-menu VERSION 1.1.0 LANGUAGES CXX ASM)
+project(leaf-menu VERSION 1.1.1 LANGUAGES CXX ASM)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_subdirectory("${LEAF_FRAMEWORK}/framework" framework)

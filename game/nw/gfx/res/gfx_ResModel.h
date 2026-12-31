@@ -10,12 +10,6 @@ namespace res {
 // a list of pointers
 struct ResPointerList
 {
-    template <typename T>
-    T* Get(s32 index)
-    {
-        return index < count ? items.To<ut::Offset>()[index].To<T>() : NULL;
-    }
-
     s32 count;        // 0x0
     ut::Offset items; // 0x4
 };

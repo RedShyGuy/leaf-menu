@@ -44,14 +44,15 @@ const f32 OUTLINE_BRIGHTNESS = 0.42f;
 const s32 WORK_PER_FRAME = 8000;
 
 // A file has 850 KB, more than the menu has left, so only the parts of a model are read. (their sizes: a little more than the
-// largest one has)
+// largest one has) The files can come from a mod, so nothing in them is sure: each number is checked before it is used.
 const s32 NAME_SIZE = 32;
 const s32 DICTIONARY_SIZE = 0xA00;
 const s32 NAMES_SIZE = 0x900;
-const s32 MODEL_SIZE = 0x8C0;
+const s32 WINDOW_SIZE = 0x8C0;
 const s32 VERTEX_DATA_SIZE = 0x2400;
 const s32 VERTEX_MAX = 320;
 const s32 INDEX_DATA_SIZE = 0x800;
+const s32 STREAM_MAX = 16;
 const s32 TEXTURE_SIZE = 0x8000;
 // (what is read has floating point numbers: the console crashes when it loads one from an address that is no multiple of 4)
 const s32 DATA_ALIGNMENT = 4;
@@ -82,6 +83,7 @@ struct DictionaryEntry
     s32 data;
 };
 const s32 DICTIONARY_HEAD_SIZE = 0x1C;
+const s32 DICTIONARY_MAX = DICTIONARY_SIZE / sizeof(DictionaryEntry);
 
 struct Work
 {
@@ -94,6 +96,9 @@ struct Work
     s32 indexNum;
     s32 index; // the next one
     bool isWideIndex;
+    // the part of the file that is in the window
+    u32 windowOffset;
+    s32 windowSize; // (0: none)
     // (what is only needed while something is read)
     union
     {
@@ -104,7 +109,7 @@ struct Work
         };
         struct
         {
-            alignas(DATA_ALIGNMENT) u8 model[MODEL_SIZE];
+            alignas(DATA_ALIGNMENT) u8 window[WINDOW_SIZE];
             alignas(DATA_ALIGNMENT) u8 vertexData[VERTEX_DATA_SIZE];
         };
     };
@@ -191,10 +196,25 @@ s32 GetTexelPosition(f32 coordinate, s32 size)
     }
     const f32 rest = coordinate - whole;
     const s32 position = static_cast<s32>(((whole & 1) != 0 ? 1.0f - rest : rest) * size);
-    return position < size ? position : size - 1;
+    return position < 0 ? 0 : position < size ? position : size - 1;
 }
 
 // --- the model
+
+s32 GetNumberSize(u16 format)
+{
+    switch (format) {
+    case res::NUMBER_FORMAT_S8:
+    case res::NUMBER_FORMAT_U8:
+        return 1;
+    case res::NUMBER_FORMAT_S16:
+        return 2;
+    case res::NUMBER_FORMAT_F32:
+        return 4;
+    default:
+        return 0;
+    }
+}
 
 f32 GetNumber(const u8* data, u16 format, s32 index)
 {
@@ -210,51 +230,96 @@ f32 GetNumber(const u8* data, u16 format, s32 index)
     }
 }
 
-void ReadVector(f32 (&out)[4], const res::ResVertexStreamData* stream, const u8* vertex)
+void ReadVector(f32 (&out)[4], const res::ResVertexStreamData& stream, const u8* vertex)
 {
     for (s32 i = 0; i < 4; i++) {
-        out[i] = stream != NULL && i < stream->dimension
-                     ? GetNumber(vertex + stream->offset, stream->format, i) * stream->scale
-                     : 1.0f;
+        out[i] = i < stream.dimension ? GetNumber(vertex + stream.offset, stream.format, i) * stream.scale : 1.0f;
     }
 }
 
 struct VertexReader
 {
-    const res::ResVertexStreamData* streams[res::ResVertexStreamData::USAGE_TEX_COORD_0 + 1];
+    res::ResVertexStreamData streams[res::ResVertexStreamData::USAGE_TEX_COORD_0 + 1]; // (dimension 0: there is none)
     s32 stride;
     s32 num;
     u32 offset; // of the data, in the file
-    u32 size;
+    s32 size;
 };
 
-// where in the file something of the model is that lies behind it
-u32 GetFileOffset(u32 model, const nw::ut::Offset& offset)
+// Reads a small part of the file. In the files of the game all parts of a model lie together, so what is behind the part
+// is read with it. (a mod can have them anywhere)
+bool ReadPart(ssys::ma::File* file, u32 offset, void* part, s32 size)
 {
-    return model + (reinterpret_cast<const u8*>(&offset) - s_pWork->model) + offset.offset;
+    Work& work = *s_pWork;
+    if (work.windowSize == 0 || offset < work.windowOffset ||
+        offset - work.windowOffset > static_cast<u32>(work.windowSize - size)) {
+        work.windowSize = 0;
+        if (!ReadAt(file, offset, work.window, WINDOW_SIZE)) {
+            // (at the end of the file)
+            return ReadAt(file, offset, part, size);
+        }
+        work.windowOffset = offset;
+        work.windowSize = WINDOW_SIZE;
+    }
+    std::memcpy(part, work.window + (offset - work.windowOffset), size);
+    return true;
 }
 
-bool FindVertices(VertexReader* reader, res::ResShapeData* shape, u32 model)
+// Reads what the list at the place listOffset of the file points to, and returns its place (0: there is none).
+template <typename T>
+u32 ReadItem(ssys::ma::File* file, u32 listOffset, s32 index, T* item)
+{
+    res::ResPointerList list;
+    if (!ReadPart(file, listOffset, &list, sizeof(list)) || index >= list.count || list.items.offset == 0) {
+        return 0;
+    }
+    const u32 pointerOffset =
+        listOffset + offsetof(res::ResPointerList, items) + list.items.offset + index * sizeof(nw::ut::Offset);
+    nw::ut::Offset pointer;
+    if (!ReadPart(file, pointerOffset, &pointer, sizeof(pointer)) || pointer.offset == 0 ||
+        !ReadPart(file, pointerOffset + pointer.offset, item, sizeof(*item))) {
+        return 0;
+    }
+    return pointerOffset + pointer.offset;
+}
+
+// (a number that is not whole in the vertex or at an odd address would crash the console)
+bool IsReadable(const res::ResVertexStreamData& stream, s32 stride)
+{
+    const s32 size = GetNumberSize(stream.format);
+    return size > 0 && stream.dimension > 0 && stream.dimension <= 4 && stream.offset >= 0 &&
+           stream.offset <= stride - stream.dimension * size && stream.offset % size == 0 && stride % size == 0;
+}
+
+bool FindVertices(VertexReader* reader, ssys::ma::File* file, u32 shape)
 {
     typedef res::ResInterleavedVertexStreamData Buffer;
+    typedef res::ResVertexStreamData Stream;
     *reader = VertexReader();
-    Buffer* buffer = shape->vertexStreams.Get<Buffer>(0);
-    if (buffer == NULL || buffer->typeInfo != Buffer::TYPE || buffer->stride <= 0) {
+    Buffer buffer;
+    const u32 offset = ReadItem(file, shape + offsetof(res::ResShapeData, vertexStreams), 0, &buffer);
+    if (offset == 0 || buffer.typeInfo != Buffer::TYPE || buffer.data.offset == 0 || buffer.size > VERTEX_DATA_SIZE ||
+        buffer.stride <= 0 || buffer.streams.count > STREAM_MAX) {
         return false;
     }
-    for (s32 i = 0; i < buffer->streams.count; i++) {
-        const res::ResVertexStreamData* stream = buffer->streams.Get<res::ResVertexStreamData>(i);
-        if (stream->usage < sizeof(reader->streams) / sizeof(reader->streams[0])) {
-            reader->streams[stream->usage] = stream;
+    for (s32 i = 0; i < buffer.streams.count; i++) {
+        Stream stream;
+        if (ReadItem(file, offset + offsetof(Buffer, streams), i, &stream) == 0) {
+            return false;
+        }
+        if (stream.usage < sizeof(reader->streams) / sizeof(reader->streams[0])) {
+            if (!IsReadable(stream, buffer.stride)) {
+                return false;
+            }
+            reader->streams[stream.usage] = stream;
         }
     }
-    reader->offset = GetFileOffset(model, buffer->data);
-    reader->size = buffer->size;
-    reader->stride = buffer->stride;
-    reader->num = static_cast<s32>(buffer->size) / buffer->stride;
-    return reader->num <= VERTEX_MAX && reader->size <= VERTEX_DATA_SIZE &&
-           reader->streams[res::ResVertexStreamData::USAGE_POSITION] != NULL &&
-           reader->streams[res::ResVertexStreamData::USAGE_TEX_COORD_0] != NULL;
+    reader->offset = offset + offsetof(Buffer, data) + buffer.data.offset;
+    reader->size = buffer.size;
+    reader->stride = buffer.stride;
+    reader->num = reader->size / reader->stride;
+    return reader->num > 0 && reader->num <= VERTEX_MAX && reader->streams[Stream::USAGE_POSITION].dimension > 0 &&
+           reader->streams[Stream::USAGE_TEX_COORD_0].dimension > 0;
 }
 
 // turns the vertices into the view of the picture
@@ -277,7 +342,7 @@ void ReadVertices(const VertexReader& reader, const View& view)
         vertex.v = 1.0f - vector[1];
 
         vertex.light = 1.0f;
-        if (reader.streams[Stream::USAGE_NORMAL] != NULL) {
+        if (reader.streams[Stream::USAGE_NORMAL].dimension > 0) {
             ReadVector(vector, reader.streams[Stream::USAGE_NORMAL], data);
             const f32 x = view.cosYaw * vector[0] + view.sinYaw * vector[2];
             const f32 front = view.cosYaw * vector[2] - view.sinYaw * vector[0];
@@ -286,7 +351,7 @@ void ReadVertices(const VertexReader& reader, const View& view)
             const f32 light = x * LIGHT_X + y * LIGHT_Y + z * LIGHT_Z;
             vertex.light = LIGHT_BASE + LIGHT_RANGE * (light > 0.0f ? light : 0.0f);
         }
-        if (reader.streams[Stream::USAGE_COLOR] != NULL) {
+        if (reader.streams[Stream::USAGE_COLOR].dimension > 0) {
             // (the shadows of the model)
             ReadVector(vector, reader.streams[Stream::USAGE_COLOR], data);
             vertex.light *= vector[3];
@@ -346,7 +411,7 @@ u32 FindInDictionary(ssys::ma::File* file, u32 infoOffset, const char* name)
     }
     const u32 entries = infoOffset + offsetof(res::ResDicInfo, dic) + info.dic.offset + DICTIONARY_HEAD_SIZE;
     const s32 size = info.count * sizeof(DictionaryEntry);
-    if (size > DICTIONARY_SIZE || !ReadAt(file, entries, s_pWork->dictionary, size)) {
+    if (info.count > DICTIONARY_MAX || !ReadAt(file, entries, s_pWork->dictionary, size)) {
         return 0;
     }
     const DictionaryEntry* entry = reinterpret_cast<const DictionaryEntry*>(s_pWork->dictionary);
@@ -391,7 +456,7 @@ bool ReadTexture(ssys::ma::File* file, const Model& model)
     }
     // (a byte for each texel; the smaller copies behind the image are not needed)
     const s32 size = image.width * image.height;
-    if (size > TEXTURE_SIZE ||
+    if (image.width > TEXTURE_SIZE || image.height > TEXTURE_SIZE || size > TEXTURE_SIZE ||
         !ReadAt(file, imageOffset + offsetof(res::ResImageData, data) + image.data.offset, work.texels, size)) {
         return false;
     }
@@ -399,6 +464,43 @@ bool ReadTexture(ssys::ma::File* file, const Model& model)
     work.textureHeight = image.height;
     work.texture = model.texture;
     work.season = model.season;
+    return true;
+}
+
+// (each model is one shape with one list of triangles)
+bool ReadModel(VertexReader* reader, ssys::ma::File* file, u32 model)
+{
+    Work& work = *s_pWork;
+    // (the dictionary was in the same memory)
+    work.windowSize = 0;
+    res::ResShapeData shape;
+    res::ResPrimitiveSetData primitiveSet;
+    res::ResPrimitiveData primitive;
+    res::ResIndexStreamData indices;
+    const u32 shapeOffset = ReadItem(file, model + offsetof(res::ResModelData, shapes), 0, &shape);
+    u32 offset = shapeOffset;
+    if (offset != 0) {
+        offset = ReadItem(file, offset + offsetof(res::ResShapeData, primitiveSets), 0, &primitiveSet);
+    }
+    if (offset != 0) {
+        offset = ReadItem(file, offset + offsetof(res::ResPrimitiveSetData, primitives), 0, &primitive);
+    }
+    if (offset != 0) {
+        offset = ReadItem(file, offset + offsetof(res::ResPrimitiveData, indexStreams), 0, &indices);
+    }
+    if (offset == 0 || indices.mode != res::ResIndexStreamData::MODE_TRIANGLES || indices.data.offset == 0 ||
+        indices.size > INDEX_DATA_SIZE || !FindVertices(reader, file, shapeOffset) ||
+        !ReadAt(file, reader->offset, work.vertexData, reader->size) ||
+        !ReadAt(file, offset + offsetof(res::ResIndexStreamData, data) + indices.data.offset, work.indices, indices.size)) {
+        return false;
+    }
+    work.isWideIndex = indices.format == res::NUMBER_FORMAT_U16;
+    work.indexNum = work.isWideIndex ? indices.size / 2 : indices.size;
+    for (s32 i = 0; i < work.indexNum; i++) {
+        if (GetVertexIndex(i) >= reader->num) {
+            return false;
+        }
+    }
     return true;
 }
 
@@ -412,22 +514,10 @@ bool Setup(const Model& model)
         return false;
     }
     const u32 offset = FindInDictionary(&file, offsetof(res::ResGraphicsFileData, models), model.name);
-    if (offset == 0 || !ReadAt(&file, offset, work.model, MODEL_SIZE)) {
-        return false;
-    }
-    // (each of them is one shape with one list of triangles)
-    res::ResShapeData* shape = reinterpret_cast<res::ResModelData*>(work.model)->shapes.Get<res::ResShapeData>(0);
-    const res::ResIndexStreamData* indices = shape->primitiveSets.Get<res::ResPrimitiveSetData>(0)
-                                                 ->primitives.Get<res::ResPrimitiveData>(0)
-                                                 ->indexStreams.Get<res::ResIndexStreamData>(0);
     VertexReader reader;
-    if (indices->mode != res::ResIndexStreamData::MODE_TRIANGLES || indices->size > INDEX_DATA_SIZE ||
-        !FindVertices(&reader, shape, offset) || !ReadAt(&file, reader.offset, work.vertexData, reader.size) ||
-        !ReadAt(&file, GetFileOffset(offset, indices->data), work.indices, indices->size)) {
+    if (offset == 0 || !ReadModel(&reader, &file, offset)) {
         return false;
     }
-    work.isWideIndex = indices->format == res::NUMBER_FORMAT_U16;
-    work.indexNum = work.isWideIndex ? indices->size / 2 : indices->size;
     work.index = 0;
     ReadVertices(reader, model.view);
     FitVertices(reader.num, model.size);
